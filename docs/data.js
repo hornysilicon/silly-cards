@@ -40,6 +40,23 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'leyna',
+    name: 'Leyna Syn',
+    kicker: 'A character card',
+    tagline: "A disgraced battlemage kneels at your door — she needs your power for her revenge, and she's willing to do anything.",
+    file: 'Leyna Syn.json',
+    date: '2026-11-26',
+    greetings: 2,
+    tags: ['character', 'fantasy', 'battlemage', 'revenge', 'corruption'],
+    poster: 'assets/images/leyna/leyna.jpg',
+    posterCaption: 'Leyna Syn',
+    blurb: "Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title <em>The Synful Fireblade</em>. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do <em>anything</em> to get it.",
+    notes: "I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The first intro assumes you have a similar persona, the second is more generic.",
+    characters: [
+      { name: 'Leyna Syn', img: 'assets/images/leyna/leyna.jpg', line: "The Synful Fireblade. War hero, exile — and now your would-be apprentice, if you'll have her." }
+    ]
+  },
+  {
     id: 'volshrakael',
     name: "Vol'Shrakael",
     kicker: 'A character card',

@@ -10,6 +10,14 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## Leyna Syn
+
+### Scenario description:
+Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title _The Synful Fireblade_. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do _anything_ to get it.
+
+### Notes:
+I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The first intro assumes you have a similar persona, the second is more generic.
+
 ## Vol'Shrakael
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 
