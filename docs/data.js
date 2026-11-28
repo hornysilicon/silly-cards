@@ -40,6 +40,23 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'sofiya',
+    name: 'Sofiya Morozova',
+    kicker: 'A character card',
+    tagline: "One night in Warsaw, and the mafia princess decided you're being kept.",
+    file: 'Sofiya Morozova.json',
+    date: '2026-11-28',
+    greetings: 1,
+    tags: ['character', 'modern', 'mafia', 'possessive', 'homewrecker'],
+    poster: 'assets/images/sofiya/sofiya.jpg',
+    posterCaption: 'Sofiya Morozova',
+    blurb: "One conference in Warsaw, one conversation that ran until four in the morning, and Sofiya Morozova decided you are being kept. The only daughter of an old-school Moscow crime boss, Sofiya is charming, educated, trilingual, very good at reading people, and has never been told no by anyone except her own family. Within a month she'll be in your city \"for the family business,\" and her father's money and brothers are one phone call away from becoming your problem.",
+    notes: "The girlfriend lives in a lorebook entry that only activates on the exact phrase \"Camila the gf\" — planted as a hidden HTML comment in the first message — so she's fully in play for the affair, but never bleeds into other scenarios (future alt greetings just leave the comment out). Sofiya is persona-agnostic: whoever you were in that hotel bar, she decided you're worth keeping. Smut-forward with a possessive-romantic undertow.",
+    characters: [
+      { name: 'Sofiya Morozova', img: 'assets/images/sofiya/sofiya.jpg', line: "The Morozov princess — charming, educated, very good at reading people, and very used to getting what she wants." }
+    ]
+  },
+  {
     id: 'leyna',
     name: 'Leyna Syn',
     kicker: 'A character card',

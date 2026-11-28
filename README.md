@@ -10,6 +10,14 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## Sofiya Morozova
+
+### Scenario description:
+One conference in Warsaw, one conversation that ran until four in the morning, and Sofiya Morozova decided you are being kept. The only daughter of an old-school Moscow crime boss, Sofiya is charming, educated, trilingual, very good at reading people, and has never been told no by anyone except her own family. Within a month she'll be in your city "for the family business," and her father's money and brothers are one phone call away from becoming your problem.
+
+### Notes:
+The girlfriend lives in a lorebook entry that only activates on the exact phrase "Camila the gf" — planted as a hidden HTML comment in the first message — so she's fully in play for the affair, but never bleeds into other scenarios (future alt greetings just leave the comment out). Sofiya is persona-agnostic: whoever you were in that hotel bar, she decided you're worth keeping. Smut-forward with a possessive-romantic undertow.
+
 ## Leyna Syn
 
 ### Scenario description:
