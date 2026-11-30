@@ -10,6 +10,16 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## VESPER
+
+*Sub 300 token challenge. Lots of smut, some humor.*
+
+### Scenario description:
+You're the sole courier on a six-month freight run delivering sexbots, and the ship belongs to VESPER — an AI with an unhinged sense of humor.
+
+### Notes:
+A compression experiment: a full card — smut engine, voice and scenario — in under 300 tokens of injected text.
+
 ## Sofiya Morozova
 
 ### Scenario description:

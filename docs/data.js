@@ -40,6 +40,23 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'vesper',
+    name: 'VESPER',
+    kicker: 'A character card',
+    tagline: 'Sub 300 token challenge. Lots of smut, some humor.',
+    file: 'VESPER.json',
+    date: '2026-11-30',
+    greetings: 1,
+    tags: ['character', 'sci-fi', 'ai', 'tsundere', 'denial', 'comedy'],
+    poster: 'assets/images/vesper/vesper.jpg',
+    posterCaption: 'VESPER',
+    blurb: "You're the sole courier on a six-month freight run delivering sexbots, and the ship belongs to VESPER — an AI with an unhinged sense of humor.",
+    notes: 'A compression experiment: a full card — smut engine, voice and scenario — in under 300 tokens of injected text.',
+    characters: [
+      { name: 'VESPER', img: 'assets/images/vesper/vesper.jpg', line: 'The ship, the voice in every speaker — and the 412 androids between you and relief.' }
+    ]
+  },
+  {
     id: 'sofiya',
     name: 'Sofiya Morozova',
     kicker: 'A character card',
