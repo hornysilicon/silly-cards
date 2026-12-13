@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+Malun_old_backup.json
+test/journey-report.html

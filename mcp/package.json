@@ -1,0 +1,26 @@
+{
+  "name": "malun-maze-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stateless maze oracle MCP server for the Malun character card. Answers movement, door, room, line-of-sight and map-rendering questions about the fixed 9x9 maze. Holds no state.",
+  "bin": {
+    "malun-maze-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "turn0": "tsx scripts/turn0.ts",
+    "test": "npm run build && tsx test/run.ts",
+    "journey": "npm run build && tsx test/journey.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
