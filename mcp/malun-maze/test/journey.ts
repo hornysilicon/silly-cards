@@ -1,5 +1,5 @@
 /**
- * Journey proof suite for the malun-maze MCP server (mcp/).
+ * Journey proof suite for the malun-maze MCP server (mcp/malun-maze/).
  *
  * It drives the real server exactly the way the card's post-history
  * instructions drive it: a real MCP client over stdio (the transport the
@@ -41,7 +41,7 @@
  * All turns, checks and rendered maps are compiled into one HTML report:
  * test/journey-report.html.
  *
- * Run: npm run journey   (in mcp/)
+ * Run: npm run journey   (in mcp/malun-maze/)
  */
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -52,7 +52,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const MCP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPORT_PATH = join(MCP_DIR, "test", "journey-report.html");
-const CARD_PATH = resolve(MCP_DIR, "..", "succubi", "Malun.json");
+const CARD_PATH = resolve(MCP_DIR, "..", "..", "succubi", "Malun.json");
 const MAP_MARKER = "MAP (paste verbatim, do not edit):";
 
 // ============================================================================

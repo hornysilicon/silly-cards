@@ -9,6 +9,13 @@ function blobURL(...segments) {
   return `https://github.com/${SITE.user}/${SITE.repo}/blob/${SITE.branch}/` +
     segments.flatMap(s => s.split('/')).map(encodeURIComponent).join('/');
 }
+function treeURL(...segments) {
+  return `https://github.com/${SITE.user}/${SITE.repo}/tree/${SITE.branch}/` +
+    segments.flatMap(s => s.split('/')).map(encodeURIComponent).join('/');
+}
+function inSection(card, id) {
+  return card.section === id || (Array.isArray(card.sections) && card.sections.includes(id));
+}
 
 // Site sections — drives the landing directory and the top nav on subpages.
 const SECTIONS = [
@@ -35,10 +42,57 @@ const SECTIONS = [
     title: 'Lorebooks',
     href: 'lorebooks.html',
     note: 'Standalone world books. Import them into any card to borrow their lore.'
+  },
+  {
+    id: 'lab',
+    title: 'The Lab',
+    href: 'lab.html',
+    note: 'Experiments and things nobody asked for — proofs of concept, MCP-powered cards, and weird mechanics that need extra wiring.'
   }
 ];
 
 const CARDS = [
+  {
+    id: 'malun',
+    name: 'Malun',
+    kicker: 'A character card',
+    tagline: "&ldquo;Find the exit or I'll find you 💋&rdquo; — trapped naked in a 9&times;9 labyrinth with an Eldritch Succubus who hunts you.",
+    file: 'succubi/Malun.json',
+    date: '2026-12-13',
+    greetings: 1,
+    tags: ['character', 'succubus', 'eldritch', 'maze', 'mcp', 'experimental'],
+    sections: ['lab', 'succubi'],
+    blurb: "You wake naked on a warm bed in the center of a dim stone maze, four shut doors around you and a message painted on the wall: find one of the four gates, or Malun finds you first. She's a playful Eldritch Succubus with porcelain skin, tentacle-braid hair, and a laugh echoing down the halls. Every door you shove open makes noise, not every room behind them is safe, and if she catches you she'll take everything she wants.",
+    notes: "Proof of concept for an MCP-backed card. LLMs are terrible and slow at things that require computation and complex state tracking, such as a maze. Also, LLMs shouldn't really be used for things that can be scripted, so the idea of using an MCP to handle the movement calculations came to me — the server tells the LLM objectively whether the movement you're trying to do is legal or not, as well as giving Malun pathfinding when she's not on your tail. Despite the novel technical implementation of this card, I still went out of my way to make it <strong>fun</strong>. Requires an MCP-capable frontend (built and tested on <a href='https://github.com/prolix-oc/Lumiverse' target='_blank' rel='noopener'>Lumiverse</a>; won't work in vanilla SillyTavern without MCP tool calling) and a model that handles tool calls reliably. Part of the succubi shared universe (<a href='lorebooks.html'>Book of the Succubi</a> baked in).",
+    mcp: {
+      pkg: '@hornysilicon/malun-maze-mcp',
+      npmUrl: 'https://www.npmjs.com/package/@hornysilicon/malun-maze-mcp',
+      repoDir: 'mcp/malun-maze',
+      frontend: 'Lumiverse',
+      frontendUrl: 'https://github.com/prolix-oc/Lumiverse',
+      transport: 'stdio',
+      command: 'npx',
+      args: ['-y', '@hornysilicon/malun-maze-mcp'],
+      bunCommand: 'bunx --bun @hornysilicon/malun-maze-mcp',
+      httpCommand: 'npx -y @hornysilicon/malun-maze-mcp --http --port 8765',
+      summary: 'A stateless 9&times;9 maze oracle running locally on your machine — handles movement, walls, doors, line of sight, Malun&rsquo;s pathfinding, and the live HTML fog-of-war grid. Holds no state and sends nothing over the network.',
+      steps: [
+        {
+          heading: 'Open MCP settings in Lumiverse',
+          body: 'In Lumiverse, open your MCP Servers configuration and add a new server using the <strong>stdio</strong> transport.'
+        },
+        {
+          heading: 'Configure the command',
+          body: 'Set <strong>Command</strong> to <code>npx</code> and <strong>Arguments</strong> to <code>-y @hornysilicon/malun-maze-mcp</code> (or use <code>bunx</code> with <code>--bun @hornysilicon/malun-maze-mcp</code> if you only have Bun installed).'
+        },
+        {
+          heading: 'Connect and verify tools',
+          body: 'Enable and connect the server &mdash; Lumiverse should discover 6 tools (<code>maze_move</code>, <code>maze_doors</code>, <code>maze_room</code>, <code>maze_line_of_sight</code>, <code>maze_path</code>, <code>maze_map</code>). Make sure tool calling is enabled for your model, then import <code>Malun.json</code> and start playing.'
+        }
+      ],
+      screenshotsPending: true
+    }
+  },
   {
     id: 'vesper',
     name: 'VESPER',

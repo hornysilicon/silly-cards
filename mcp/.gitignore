@@ -1,5 +1,6 @@
 node_modules/
 dist/
 *.log
+*.tgz
 Malun_old_backup.json
-test/journey-report.html
+**/test/journey-report.html
