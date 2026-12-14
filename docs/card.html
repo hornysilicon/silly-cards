@@ -88,7 +88,7 @@
     <button class="lb-btn lb-next" id="lb-next" aria-label="Next portrait">&#8250;</button>
   </div>
 
-  <script src="data.js?v=11"></script>
+  <script src="data.js?v=12"></script>
   <script>
     const qs = new URLSearchParams(location.search);
     const card = CARDS.find(c => c.id === qs.get('id')) || CARDS[0];
@@ -134,7 +134,7 @@
     if (card.mcp) {
       const m = card.mcp;
       const fullCmd = [m.command].concat(m.args || []).join(' ');
-      const argsStr = (m.args || []).join(' ');
+      const argsStr = m.lumiverseArgs || (m.args || []).join(' ');
       const feLink = m.frontendUrl
         ? `<a href="${m.frontendUrl}" target="_blank" rel="noopener">${m.frontend}</a>`
         : m.frontend;
@@ -154,7 +154,7 @@
       let html = m.summary ? `<div class="prose"><p>${m.summary}</p></div>` : '';
       html +=
         `<div class="mcp-box">` +
-          `<div class="mcp-box-head"><span class="mcp-box-title">Quick start (${m.transport})</span></div>` +
+          `<div class="mcp-box-head"><span class="mcp-box-title">Quick start &mdash; ${m.transport}</span></div>` +
           `<div class="mcp-cmd-row"><code id="mcp-cmd-code">${fullCmd}</code><button type="button" class="copy-btn" id="mcp-copy-btn">Copy</button></div>` +
           `<div class="mcp-kv">` +
             `<div><span class="k">Transport</span><span class="v"><code>${m.transport}</code></span></div>` +
@@ -180,7 +180,8 @@
       if (m.repoDir) {
         html +=
           `<details class="mcp-source">` +
-            `<summary>Or run locally from source</summary>` +
+            `<summary>Or run locally from source (no env variables needed)</summary>` +
+            `<p style="margin:10px 0 0;color:var(--muted);font-style:italic;">Running the built server directly with <code>node</code> or <code>bun</code> skips the <code>MCP_STDIO_ALLOWED_*</code> env variables, since both are allowed by default in Lumiverse.</p>` +
             `<pre>git clone https://github.com/${SITE.user}/${SITE.repo}.git\ncd ${SITE.repo}/${m.repoDir}\nnpm install &amp;&amp; npm run build\nnode dist/index.js</pre>` +
           `</details>`;
       }

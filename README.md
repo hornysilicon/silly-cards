@@ -222,14 +222,20 @@ Stateless 9×9 maze oracle required by **[Malun](#malun)** (`succubi/Malun.json`
 npx -y @hornysilicon/malun-maze-mcp
 ```
 
-In Lumiverse's MCP Servers settings (using **stdio** transport):
-- **Command:** `npx`
-- **Arguments:** `-y @hornysilicon/malun-maze-mcp`
-- *(Bun-only installs with no Node/npm: use **Command:** `bunx` and **Arguments:** `--bun @hornysilicon/malun-maze-mcp`.)*
+**Lumiverse setup:**
+1. **Backend environment variables** — by default Lumiverse only allows `node`, `bun`, `deno`, `python`, and `python3` for stdio MCP servers, and package runners like `npx` also require approved packages. Add these explicit `export` lines at the start of Lumiverse's `start.sh` (or your backend environment) and restart Lumiverse:
+   ```bash
+   export MCP_STDIO_ALLOWED_COMMANDS=npx
+   export MCP_STDIO_ALLOWED_PACKAGES=@hornysilicon/malun-maze-mcp
+   ```
+2. **Settings → MCP Servers → + Add MCP Server:**
+   - **Transport:** `Stdio (Subprocess)`
+   - **Command:** `npx`
+   - **Arguments** *(comma-separated)*: `-y,@hornysilicon/malun-maze-mcp`
+   - *(Bun-only installs with no Node/npm: allow `bunx`, set **Command** to `bunx` and **Arguments** to `--bun,@hornysilicon/malun-maze-mcp`.)*
+3. **Connect & verify:** once connected, Lumiverse should discover 6 tools (`maze_move`, `maze_doors`, `maze_room`, `maze_line_of_sight`, `maze_path`, `maze_map`). Make sure tool calling is enabled for your model before starting a chat with Malun.
 
-Once connected, Lumiverse should discover 6 tools (`maze_move`, `maze_doors`, `maze_room`, `maze_line_of_sight`, `maze_path`, `maze_map`). Make sure tool calling is enabled for your model before starting a chat with Malun.
-
-*(Lumiverse UI setup screenshots coming soon.)*
+![Lumiverse MCP Server Setup](docs/assets/images/malun/lumiverse-mcp.png)
 
 **Optional Streamable HTTP transport:**
 
@@ -239,7 +245,9 @@ npx -y @hornysilicon/malun-maze-mcp --http --port 8765
 
 Exposes stateless Streamable HTTP at `http://127.0.0.1:8765/mcp`.
 
-**Or run locally from source:**
+**Or run locally from source (no env variables needed):**
+
+If you clone and build locally and point Lumiverse at `node` (or `bun`) with the path to `dist/index.js`, you don't need to set `MCP_STDIO_ALLOWED_COMMANDS` or `MCP_STDIO_ALLOWED_PACKAGES` — `node` and `bun` are allowed by default:
 
 ```bash
 git clone https://github.com/hornysilicon/silly-cards.git

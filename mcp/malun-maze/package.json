@@ -8,7 +8,7 @@
   "homepage": "https://hornysilicon.github.io/silly-cards/card.html?id=malun",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hornysilicon/silly-cards.git",
+    "url": "git+https://github.com/hornysilicon/silly-cards.git",
     "directory": "mcp/malun-maze"
   },
   "bugs": {

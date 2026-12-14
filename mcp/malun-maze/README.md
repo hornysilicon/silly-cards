@@ -12,9 +12,17 @@ Use with any MCP-capable frontend (built and tested on [Lumiverse](https://githu
 npx -y @hornysilicon/malun-maze-mcp
 ```
 
-In a stdio MCP configuration (like Lumiverse):
+In Lumiverse (**Settings → MCP Servers → + Add MCP Server**):
+- First, allow `npx` and approve the package by adding these explicit `export` lines at the start of Lumiverse's `start.sh` (or your backend environment) and restarting Lumiverse:
+  ```bash
+  export MCP_STDIO_ALLOWED_COMMANDS=npx
+  export MCP_STDIO_ALLOWED_PACKAGES=@hornysilicon/malun-maze-mcp
+  ```
+- **Transport:** `Stdio (Subprocess)`
 - **Command:** `npx`
-- **Args:** `-y @hornysilicon/malun-maze-mcp`
+- **Arguments** *(comma-separated)*: `-y,@hornysilicon/malun-maze-mcp`
+
+*(If you clone and build from source below and run with `node` or `bun` directly, you don't need those environment variables — `node` and `bun` are allowed by default in Lumiverse.)*
 
 If your machine only has Bun installed (no Node/npm):
 
