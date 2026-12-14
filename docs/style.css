@@ -125,6 +125,9 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
   display: grid; gap: 22px; margin-top: 44px;
   grid-template-columns: repeat(2, 1fr);
 }
+.directory .dirent:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .dirent {
   display: flex; flex-direction: column; gap: 10px;
   background: var(--panel); border: 1px solid var(--border);
@@ -191,9 +194,19 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
 }
 
 .gcard .body { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.gcard .kicker-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
 .gcard .kicker {
   font-family: 'Cinzel', Georgia, serif; font-size: 10px;
   letter-spacing: 3px; text-transform: uppercase; color: var(--accent-soft);
+}
+.badge-mcp {
+  display: inline-block; padding: 2px 8px;
+  font-family: 'Cinzel', Georgia, serif; font-size: 9.5px;
+  letter-spacing: 2px; text-transform: uppercase; white-space: nowrap;
+  color: var(--gold); border: 1px solid rgba(217, 160, 63, 0.55);
+  background: rgba(217, 160, 63, 0.08);
 }
 .gcard h2 {
   margin: 0; font-size: 21px; letter-spacing: 2.5px; text-transform: uppercase;
@@ -259,6 +272,7 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
 .prose { max-width: 760px; margin: 0 auto; }
 .prose p { margin: 0 0 14px; }
 .prose em { color: var(--ink); }
+.prose strong { color: var(--ink); font-weight: 600; }
 
 /* characters */
 
@@ -383,6 +397,133 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
 }
 .btn:hover { background: var(--accent); color: #0f0b09; }
 .download-bar .alt { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); font-style: italic; }
+.download-bar .alt-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px;
+  margin-top: 12px; font-size: 14px; color: var(--muted); font-style: italic;
+}
+.download-bar .alt-row .sep { opacity: .45; }
+
+/* ---------- MCP requirement & setup ---------- */
+
+.mcp-banner {
+  max-width: 760px; margin: 26px auto 0;
+  padding: 14px 18px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-size: 15.5px;
+}
+.mcp-banner .mcp-banner-text { flex: 1 1 220px; min-width: 0; color: var(--body); }
+.mcp-banner code, .mcp-wrap code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.84em; color: var(--ink);
+  background: var(--panel-2); border: 1px solid var(--border-soft);
+  padding: 1px 6px; border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+.mcp-wrap { max-width: 760px; margin: 0 auto; }
+.mcp-box {
+  background: var(--panel); border: 1px solid var(--border);
+  padding: 18px 20px; margin-top: 16px;
+}
+.mcp-box-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 10px;
+}
+.mcp-box-title {
+  font-family: 'Cinzel', Georgia, serif; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+}
+.mcp-cmd-row {
+  display: flex; align-items: stretch; gap: 10px;
+  background: #0b0807; border: 1px solid var(--border);
+  padding: 10px 12px;
+}
+.mcp-cmd-row code {
+  flex: 1 1 0; min-width: 0; background: none; border: none; padding: 2px 0;
+  font-size: 13.5px; line-height: 1.5; color: var(--ink);
+  overflow-x: auto; white-space: nowrap; overflow-wrap: normal;
+}
+.copy-btn {
+  flex: none; cursor: pointer;
+  font-family: 'Cinzel', Georgia, serif; font-size: 10px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--ink); background: rgba(196, 85, 58, 0.1);
+  border: 1px solid var(--accent); padding: 4px 12px;
+  transition: background .15s ease, color .15s ease;
+}
+.copy-btn:hover { background: var(--accent); color: #0f0b09; }
+.copy-btn.copied {
+  border-color: var(--teal); color: var(--teal);
+  background: rgba(111, 179, 160, 0.1);
+}
+.mcp-kv {
+  display: grid; grid-template-columns: repeat(3, auto);
+  gap: 8px 22px; margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--border-soft); font-size: 14.5px;
+}
+.mcp-kv .k {
+  display: block; font-family: 'Cinzel', Georgia, serif; font-size: 9.5px;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted);
+}
+.mcp-kv .v { color: var(--ink); }
+.mcp-alt-cmds {
+  margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--border-soft);
+  font-size: 14.5px; color: var(--muted); font-style: italic;
+}
+.mcp-alt-cmds code { font-style: normal; }
+.mcp-steps {
+  list-style: none; counter-reset: mcpstep; padding: 0; margin: 22px 0 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.mcp-step {
+  counter-increment: mcpstep;
+  background: var(--panel); border: 1px solid var(--border);
+  padding: 16px 20px; position: relative;
+}
+.mcp-step-head {
+  display: flex; align-items: baseline; gap: 12px;
+  font-family: 'Cinzel', Georgia, serif; font-size: 14px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink);
+}
+.mcp-step-head::before {
+  content: "0" counter(mcpstep);
+  font-size: 11px; letter-spacing: 2px; color: var(--accent-soft);
+  flex: none;
+}
+.mcp-step p { margin: 8px 0 0; color: var(--body); }
+.mcp-shot {
+  margin: 14px 0 0; background: var(--panel-2);
+  border: 1px solid var(--border); padding: 8px;
+}
+.mcp-shot img {
+  display: block; width: 100%; height: auto; cursor: zoom-in;
+  transition: transform .18s ease;
+}
+.mcp-shot img:hover { transform: scale(1.01); }
+.mcp-shot figcaption {
+  text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--muted); padding-top: 8px;
+}
+.mcp-pending {
+  margin: 14px 0 0; text-align: center; font-style: italic;
+  font-size: 14.5px; color: var(--muted);
+}
+.mcp-source {
+  margin-top: 16px; background: var(--panel-2); border: 1px solid var(--border-soft);
+  padding: 12px 16px; font-size: 15px;
+}
+.mcp-source summary {
+  cursor: pointer; font-family: 'Cinzel', Georgia, serif; font-size: 10.5px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+}
+.mcp-source summary:hover { color: var(--ink); }
+.mcp-source pre {
+  margin: 12px 0 0; padding: 12px; background: #0b0807;
+  border: 1px solid var(--border); overflow-x: auto;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px; line-height: 1.55; color: var(--ink);
+}
 
 /* ---------- presets ---------- */
 
@@ -424,6 +565,7 @@ footer {
   .cast-row .pic { flex-basis: 110px; width: 110px; min-height: 110px; }
   .party-panel { padding: 14px; }
   .party-panel img { width: 110px; height: 150px; }
+  .mcp-kv { grid-template-columns: 1fr; }
   .lightbox { padding: 12px; }
   .lightbox img { max-width: calc(100vw - 28px); }
   .lb-btn { font-size: 26px; padding: 10px 12px; }
