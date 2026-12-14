@@ -50,14 +50,22 @@ def site_entries():
     """Parse docs/data.js -> {basename: {id, detail, ...fields for page HTML}}."""
     text = (REPO / "docs" / "data.js").read_text(encoding="utf-8")
     entries = {}
-    for block in re.findall(r"\{\s*id:\s*'([^']+)'(.*?)\n  \},", text, re.S):
+    # A block ends at `\n  },` — or `\n  }\n` for the last entry of an array
+    # (no trailing comma); without the second alternative that entry would
+    # swallow the first entry of the next array.
+    for block in re.findall(r"\{\s*id:\s*'([^']+)'(.*?)\n  \}(?:,|\n)", text, re.S):
         card_id, body = block
-        fields = dict(_js_strings(body))
+        # Fields end at the first cast list (characters:/party:) — the inner
+        # name:/img:/line: pairs must not shadow the entry's own fields
+        # (dict() keeps the last duplicate).
+        fields = dict(_js_strings(re.split(r"characters:|party:", body, maxsplit=1)[0]))
         m = re.search(r"file:\s*'([^']+)'", body)
         if not m:
             continue
         chars = []
-        cm = re.search(r"characters:\s*\[(.*?)\]\s*\n", body, re.S)
+        # no trailing \n required: the cast list is the last thing in a block,
+        # so the body may end right at the closing ]
+        cm = re.search(r"characters:\s*\[(.*?)\]", body, re.S)
         if cm:
             for obj in re.findall(r"\{([^{}]*)\}", cm.group(1)):
                 ch = dict(_js_strings("{" + obj + "}"))
@@ -180,13 +188,21 @@ def check_card(path, entry, fix):
         notes = (d.get("creator_notes") or card.get("creatorcomment") or "").strip()
         if entry["detail"]:
             pass  # hand-made detail-page HTML, leave untouched
-        elif not notes or notes == old_chub_header(entry["id"]):
-            what = "creator_notes stale (old Chub header)" if notes else "creator_notes empty"
-            problems.append(what)
-            if fix:
-                html = page_html(entry)
-                d["creator_notes"] = html
-                card["creatorcomment"] = html
+        else:
+            html = page_html(entry)
+            if not notes:
+                what = "creator_notes empty"
+            elif notes == old_chub_header(entry["id"]):
+                what = "creator_notes stale (old Chub header)"
+            elif notes != html.strip():
+                what = "creator_notes out of sync with data.js entry"
+            else:
+                what = None
+            if what:
+                problems.append(what)
+                if fix:
+                    d["creator_notes"] = html
+                    card["creatorcomment"] = html
     else:
         problems.append("no docs/data.js entry (cannot derive id)")
 
