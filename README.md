@@ -268,12 +268,12 @@ The shared lore of the succubi universe as a standalone lorebook (lives in `succ
 SillyTavern presets live in the `presets/` folder (the older ones predate this section and are undocumented).
 
 ### Horny Engine
-An attempt at the slimmest preset I could make — the AI runs as a game engine: your messages are treated as _intent_, not facts, and the engine arbitrates what actually happens. Nine enabled prompts in a `<preset>` envelope:
-- Main / Game Engine Settings — high NPC autonomy, a chaotic-and-horny GM personality, short responses (long ones for sex scenes)
-- Response Style — second person, only what can be objectively seen/heard/felt, describe what happens (not what doesn't)
-- Visual Elements — emoji weather/day header, per-NPC dialogue colours, HTML + inline CSS sanctioned
-- Tracker — per-NPC position, mood, disposition towards you (-10 to 10), plans, lies
-- New Characters — striking intros with a hidden HTML-comment profile (name, physical, goals, flaws that work against the goals, MBTI)
+An attempt at the slimmest preset I could make — the AI runs as a game engine: your messages are treated as _intent_, not facts, and the engine arbitrates what actually happens (a harness-rolled d20 settles the doubtful cases). Five enabled prompts in a `<preset>` envelope:
+- Main / Game Engine Settings — high NPC autonomy, a chaotic-and-horny GM personality, hard difficulty and MAX jiggle physics, short responses (long ones for sex scenes), one big NPC action per turn, no spoilers or forced reveals
+- Response Style — second person, only what can be objectively seen/heard/felt, describe what happens (not what doesn't), no purple prose or LLMisms
+- Visual Elements — emoji location/weather/daypart header, per-NPC dialogue colours, text effects, HTML + inline CSS sanctioned
+- Tracker — per-NPC position, mood, disposition towards you (-10 to 10), plans, lies, secrets; your effects are tracked too, including whether you know you're under them
+- Story Threads / New Characters — two optional blocks riding along disabled: three ranked story threads (drop the third, grow a new one each turn, start the top thread when a scene ends) and striking NPC intros with a hidden HTML-comment profile
 
 ### Silicon's Evening Treat
 Based on Evening Truth's [Xiaomi MiMo-V2.6 preset](https://rentry.org/Evening-Truth-Xiaomi-MiMo-V26) (not hosted here) — same base my Dark Truth line grew from — with my own prompt blocks ported over: a post-history general-rules block, my tracker format, a custom impersonation prompt. The optional rule blocks (content, role, interaction, style, response, context) ride along disabled, toggle as needed. Tuned for MiMo models; the file's internal name is still "MiMo-V2.6 Experimental".
@@ -301,8 +301,12 @@ Same base as Silicon's Dark Truth, tuned for GLM 5.3 Flash — a smaller model t
 
 Changed from Silicon's Dark Truth:
 - `<Post-History Instructions>`: Added "The longer you talk the more mistakes you make, keep your responses short."
-- `<Role Rules>`: Replaced the soft "make natural pauses" monologue rule with a hard stop: "Do **NOT** monologue, when NPCs talk or do things to {{user}} you MUST stop your turn to allow for a reaction/response from {{user}}. In general NPCs get one big action per turn."
-- `<Response Rules>`: Knowledge barrier tightened — characters can't know "{{user}}'s thoughts or events and dialogue they weren't present for."
-- `reasoning_effort`: high → auto (GLM 5.3 Flash reasons fast enough on its own).
-- `temperature`: 1 → 0.85.
-- Pruned the leftover blocks that ship disabled from the base (Chars goals and knowledge, Char defs is important, Reasoning, Forbidden, Character Development, Narrative Restraint, Role-Play Guideline).
+- `<Role Rules>`: Replaced the soft "make natural pauses" monologue rule with a hard stop: "Do **NOT** monologue, when NPCs talk or do things to {{user}} you MUST stop your turn to allow for a reaction/response from {{user}}. In general NPCs get one big action per turn." Turns also yield at natural points, so unresolved dialogue can persist across turns.
+- `<Response Rules>`: Knowledge barrier tightened — characters can't know "{{user}}'s thoughts or events and dialogue they weren't present for." No melodrama or clichés; characters speak naturally, imperfections included.
+- `<Interaction Rules>`: NPC attention is selective — they don't have to acknowledge or respond to everything in your message.
+- `<Forbidden>`: The base's unused trope blacklist, rewritten as my running LLMism blacklist ("X or Y, your choice", "nobody ever X before", accounting/law/medical jargon, characters going on about time) — and enabled.
+- `<Story Threads>`: Rewritten from a loose unresolved-threads list into three threads ranked by likely and cool factor — drop the third, grow a new one from your actions each turn, start the top one when a scene ends. Enabled.
+- `<POV and user info>`: "Brandon Sanderson style narration" tightened to "purple prose is FORBIDDEN"; narrating {{user}}'s reflexes and orgasms is explicitly allowed.
+- `<Content Rules>`: "Describe bodies in graphical and erotic detail and give boobs jiggle physics."
+- Samplers: `top_p` 0.95 → 1, context 300775 → 128000, response tokens 60000 → 4096; the model-tuning keys from the base (`reasoning_effort`, `tool_reasoning_mode`, `verbosity`, `show_thoughts`) are gone — the re-export dropped them, so set those per-connection instead.
+- Pruned the leftover blocks that ship disabled from the base (Chars goals and knowledge, Char defs is important, Reasoning, Character Development, Narrative Restraint, Role-Play Guideline).

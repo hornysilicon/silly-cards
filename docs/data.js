@@ -559,7 +559,7 @@ const PRESETS = [
   {
     name: 'Horny Engine',
     file: 'presets/Horny Engine.json',
-    blurb: "An attempt at the slimmest preset I could make — the AI runs as a game engine: your messages are treated as <em>intent</em>, not facts, and the engine arbitrates what actually happens. Nine compact prompts in a &lt;preset&gt; envelope: engine settings (high NPC autonomy, a chaotic-and-horny GM personality, short turns — long ones for sex scenes), a second-person response style, visual elements (emoji weather header, per-NPC dialogue colours, sanctioned HTML/CSS), a tracker (position, mood, disposition from -10 to 10, plans, lies), and hidden HTML-comment profiles for generated NPCs."
+    blurb: "An attempt at the slimmest preset I could make — the AI runs as a game engine: your messages are treated as <em>intent</em>, not facts, and the engine arbitrates what actually happens (a harness-rolled d20 settles the doubtful cases). Five compact prompts in a &lt;preset&gt; envelope: engine settings (high NPC autonomy, a chaotic-and-horny GM personality, hard difficulty, short turns — long ones for sex scenes, one big NPC action per turn), a second-person response style with no purple prose or LLMisms, visual elements (emoji location/weather header, per-NPC dialogue colours, sanctioned HTML/CSS), a tracker (position, mood, disposition from -10 to 10, plans, lies, secrets — and effects on you, including whether you know you're under them), plus two optional blocks riding along disabled: ranked story threads and hidden HTML-comment profiles for generated NPCs."
   },
   {
     name: "Silicon's Evening Treat",
@@ -569,7 +569,7 @@ const PRESETS = [
   {
     name: "Silicon's Dark Truth 5.3",
     file: "presets/Silicon's Dark Truth 5.3.json",
-    blurb: "Dark Truth tuned for GLM 5.3 Flash — a smaller model that rambles more, so everything pushes toward shorter turns and tighter information control: an anti-rambling line in the post-history instructions, a hard one-big-action-per-turn stop in the role rules, and a stricter knowledge barrier. Latest pass dropped temperature to 0.85 and pruned the disabled leftover blocks inherited from the base."
+    blurb: "Dark Truth tuned for GLM 5.3 Flash — a smaller model that rambles more, so everything pushes toward shorter turns and tighter information control: an anti-rambling line in the post-history instructions, a hard one-big-action-per-turn stop in the role rules, and a stricter knowledge barrier. The latest pass enables a rewritten Forbidden block (my LLMism blacklist) and ranked story threads in the tracker, makes NPC attention selective and bans purple prose outright — and it now ships at default sampler settings, so tune your connection instead."
   },
   {
     name: "Silicon's Dark Truth",
