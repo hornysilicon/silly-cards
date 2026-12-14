@@ -1,0 +1,55 @@
+{
+  "name": "@hornysilicon/malun-maze-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Stateless maze oracle MCP server for the Malun character card. Answers movement, door, room, line-of-sight and map-rendering questions about the fixed 9x9 maze. Holds no state.",
+  "author": "Horny Silicon",
+  "license": "MIT",
+  "homepage": "https://hornysilicon.github.io/silly-cards/card.html?id=malun",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hornysilicon/silly-cards.git",
+    "directory": "mcp/malun-maze"
+  },
+  "bugs": {
+    "url": "https://github.com/hornysilicon/silly-cards/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sillytavern",
+    "lumiverse",
+    "malun",
+    "roleplay"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "malun-maze-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/index.js",
+    "turn0": "tsx scripts/turn0.ts",
+    "test": "npm run build && tsx test/run.ts",
+    "journey": "npm run build && tsx test/journey.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <div class="container narrow">
@@ -24,6 +24,8 @@
       <ul class="chips" id="d-tags" style="justify-content:center"></ul>
     </header>
 
+    <div class="mcp-banner" id="d-mcp-banner" hidden></div>
+
     <figure class="hero-figure" id="d-hero" hidden>
       <img id="d-hero-img" src="" alt="">
       <figcaption id="d-hero-cap"></figcaption>
@@ -38,6 +40,11 @@
       <div id="d-notes-wrap" hidden>
         <div class="section-title">Notes</div>
         <div class="prose" id="d-notes"></div>
+      </div>
+
+      <div id="d-mcp-block" hidden>
+        <div class="section-title" id="mcp-setup">MCP Setup</div>
+        <div class="mcp-wrap" id="d-mcp"></div>
       </div>
 
       <div id="d-cast-block" hidden>
@@ -59,11 +66,13 @@
 
     <div class="download-bar">
       <a class="btn" id="d-dl" href="#" download>Download card</a>
-      <a class="alt" id="d-src" href="#">view source on GitHub</a>
+      <div class="alt-row" id="d-src-row">
+        <a id="d-src" href="#">view source on GitHub</a>
+      </div>
     </div>
 
     <footer>
-      Cards and presets by Horny Silicon ·
+      Cards, lorebooks and presets by Horny Silicon ·
       <a href="https://github.com/hornysilicon/silly-cards">view the repository</a>
     </footer>
 
@@ -79,17 +88,22 @@
     <button class="lb-btn lb-next" id="lb-next" aria-label="Next portrait">&#8250;</button>
   </div>
 
-  <script src="data.js?v=10"></script>
+  <script src="data.js?v=12"></script>
   <script>
     const qs = new URLSearchParams(location.search);
     const card = CARDS.find(c => c.id === qs.get('id')) || CARDS[0];
     document.title = `${card.name} — Horny Silicon's ST Cards`;
 
     const backlink = document.getElementById('backlink');
-    if (card.section === 'succubi') {
-      backlink.href = 'succubi.html';
-      backlink.innerHTML = '&larr; The Succubi';
-    }
+    const backMap = {
+      lab: ['lab.html', '&larr; The Lab'],
+      succubi: ['succubi.html', '&larr; The Succubi'],
+      cards: ['cards.html', '&larr; The Cards']
+    };
+    const defaultSection = inSection(card, 'lab') ? 'lab' : (inSection(card, 'succubi') ? 'succubi' : 'cards');
+    const [backHref, backLabel] = backMap[qs.get('from')] || backMap[defaultSection];
+    backlink.href = backHref;
+    backlink.innerHTML = backLabel;
 
     document.getElementById('d-kicker').textContent = card.kicker;
     document.getElementById('d-name').textContent = card.name;
@@ -115,6 +129,110 @@
       document.getElementById('d-hero-cap').textContent = card.posterCaption || card.name;
     }
 
+    const lbList = [];
+
+    if (card.mcp) {
+      const m = card.mcp;
+      const fullCmd = [m.command].concat(m.args || []).join(' ');
+      const argsStr = m.lumiverseArgs || (m.args || []).join(' ');
+      const feLink = m.frontendUrl
+        ? `<a href="${m.frontendUrl}" target="_blank" rel="noopener">${m.frontend}</a>`
+        : m.frontend;
+
+      const banner = document.getElementById('d-mcp-banner');
+      banner.hidden = false;
+      banner.innerHTML =
+        `<span class="badge-mcp">Requires MCP</span>` +
+        `<div class="mcp-banner-text">Needs the <code>${m.pkg}</code> server and an MCP-capable frontend (tested on ${feLink}). <a href="#mcp-setup">Jump to setup &darr;</a></div>`;
+
+      document.getElementById('d-mcp-block').hidden = false;
+      const wrap = document.getElementById('d-mcp');
+      const altParts = [];
+      if (m.bunCommand) altParts.push(`Bun-only: <code>${m.bunCommand}</code>`);
+      if (m.httpCommand) altParts.push(`Streamable HTTP: <code>${m.httpCommand}</code>`);
+
+      let html = m.summary ? `<div class="prose"><p>${m.summary}</p></div>` : '';
+      html +=
+        `<div class="mcp-box">` +
+          `<div class="mcp-box-head"><span class="mcp-box-title">Quick start &mdash; ${m.transport}</span></div>` +
+          `<div class="mcp-cmd-row"><code id="mcp-cmd-code">${fullCmd}</code><button type="button" class="copy-btn" id="mcp-copy-btn">Copy</button></div>` +
+          `<div class="mcp-kv">` +
+            `<div><span class="k">Transport</span><span class="v"><code>${m.transport}</code></span></div>` +
+            `<div><span class="k">Command</span><span class="v"><code>${m.command}</code></span></div>` +
+            `<div><span class="k">Arguments</span><span class="v"><code>${argsStr}</code></span></div>` +
+          `</div>` +
+          (altParts.length ? `<p class="mcp-alt-cmds">${altParts.join(' &middot; ')}</p>` : '') +
+        `</div>`;
+
+      if (m.steps && m.steps.length) {
+        html += `<ol class="mcp-steps">` + m.steps.map((s, idx) =>
+          `<li class="mcp-step">` +
+            `<div class="mcp-step-head">${s.heading}</div>` +
+            `<p>${s.body}</p>` +
+            (s.img ? `<figure class="mcp-shot"><img src="${s.img}" alt="${s.caption || s.heading}" data-shot="${idx}" loading="lazy"><figcaption>${s.caption || s.heading}</figcaption></figure>` : '') +
+          `</li>`
+        ).join('') + `</ol>`;
+        if (m.screenshotsPending && !m.steps.some(s => s.img)) {
+          html += `<p class="mcp-pending">Lumiverse UI setup screenshots coming soon.</p>`;
+        }
+      }
+
+      if (m.repoDir) {
+        html +=
+          `<details class="mcp-source">` +
+            `<summary>Or run locally from source (no env variables needed)</summary>` +
+            `<p style="margin:10px 0 0;color:var(--muted);font-style:italic;">Running the built server directly with <code>node</code> or <code>bun</code> skips the <code>MCP_STDIO_ALLOWED_*</code> env variables, since both are allowed by default in Lumiverse.</p>` +
+            `<pre>git clone https://github.com/${SITE.user}/${SITE.repo}.git\ncd ${SITE.repo}/${m.repoDir}\nnpm install &amp;&amp; npm run build\nnode dist/index.js</pre>` +
+          `</details>`;
+      }
+
+      wrap.innerHTML = html;
+
+      // Copy button with LAN-HTTP fallback (navigator.clipboard requires HTTPS or localhost).
+      const copyBtn = document.getElementById('mcp-copy-btn');
+      copyBtn.addEventListener('click', () => {
+        const done = () => {
+          copyBtn.textContent = 'Copied';
+          copyBtn.classList.add('copied');
+          setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(fullCmd).then(done).catch(() => fallbackCopy(fullCmd, done));
+        } else {
+          fallbackCopy(fullCmd, done);
+        }
+      });
+
+      function fallbackCopy(val, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); cb(); } catch {}
+        document.body.removeChild(ta);
+      }
+
+      // Wire any step screenshots into the lightbox.
+      wrap.querySelectorAll('.mcp-shot img').forEach(img => {
+        const s = m.steps[Number(img.dataset.shot)];
+        const idx = lbList.length;
+        lbList.push({ name: s.caption || s.heading, full: s.full || s.img });
+        img.addEventListener('click', () => lbOpen(idx));
+      });
+
+      const srcRow = document.getElementById('d-src-row');
+      if (m.repoDir) {
+        srcRow.insertAdjacentHTML('beforeend',
+          `<span class="sep">&middot;</span><a href="${treeURL(m.repoDir)}" target="_blank" rel="noopener">MCP server source</a>`);
+      }
+      if (m.npmUrl) {
+        srcRow.insertAdjacentHTML('beforeend',
+          `<span class="sep">&middot;</span><a href="${m.npmUrl}" target="_blank" rel="noopener">npm package</a>`);
+      }
+    }
+
     if (card.characters && card.characters.length > 1) {
       document.getElementById('d-cast-block').hidden = false;
       const cast = document.getElementById('d-cast');
@@ -129,12 +247,12 @@
       }
     }
 
-    const lbList = [];
     if (card.party) {
       document.getElementById('d-party-block').hidden = false;
       document.getElementById('d-party-sub').textContent = card.partySubtitle || '';
       const party = document.getElementById('d-party');
       const partyColors = ['#d9a03f', '#b3a1ce', '#6fb3a0', '#e0863f'];
+      const partyBase = lbList.length;
       card.party.forEach((ch, i) => {
         const row = document.createElement('div');
         row.className = 'party-panel ' + (i % 2 === 0 ? 'img-right' : 'img-left');
@@ -150,7 +268,7 @@
               `<p class="quote">${ch.quote}</p>` +
             '</div>' +
           '</div>';
-        row.querySelector('img').addEventListener('click', () => lbOpen(i));
+        row.querySelector('img').addEventListener('click', () => lbOpen(partyBase + i));
         party.appendChild(row);
         lbList.push({
           name: ch.name, epithet: ch.epithet,

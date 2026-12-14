@@ -13,7 +13,7 @@ function renderTopnav(active) {
 // Landing directory: one tile per section, with a count line.
 function renderDirectory(el) {
   const counts = {
-    succubi: CARDS.filter(c => c.section === 'succubi').length,
+    succubi: CARDS.filter(c => inSection(c, 'succubi')).length,
     cards: CARDS.length,
     lorebooks: LOREBOOKS.length,
     presets: PRESETS.length
@@ -24,8 +24,10 @@ function renderDirectory(el) {
     const a = document.createElement('a');
     a.className = 'dirent';
     a.href = s.href;
+    // No count for The Lab — its experiments are cross-listed from the other sections.
+    const kicker = s.id === 'lab' ? 'Experiments' : `${n} ${label[s.id]}${n === 1 ? '' : 's'}`;
     a.innerHTML = `
-      <div class="kicker">${n} ${label[s.id]}${n > 1 ? 's' : ''}</div>
+      <div class="kicker">${kicker}</div>
       <h2>${s.title}</h2>
       <p class="dnote">${s.note}</p>
       <div class="go">Browse</div>`;
@@ -34,17 +36,20 @@ function renderDirectory(el) {
 }
 
 // Card tiles (same markup the old landing grid used).
-function cardTile(c) {
+function cardTile(c, from) {
   const a = document.createElement('a');
   a.className = 'gcard';
-  a.href = `card.html?id=${c.id}`;
+  a.href = `card.html?id=${c.id}${from ? `&from=${encodeURIComponent(from)}` : ''}`;
   const art = c.poster
     ? `<div class="poster"><img src="${c.poster}" alt="${c.name}" loading="lazy"></div>`
     : `<div class="textonly"><div class="initial">${c.name[0]}</div><div class="hint">no art — deal with that</div></div>`;
+  const kickerHtml = c.mcp
+    ? `<div class="kicker-row"><div class="kicker">${c.kicker}</div><span class="badge-mcp">Requires MCP</span></div>`
+    : `<div class="kicker">${c.kicker}</div>`;
   a.innerHTML = `
     ${art}
     <div class="body">
-      <div class="kicker">${c.kicker}</div>
+      ${kickerHtml}
       <h2>${c.name}</h2>
       <p class="tagline">${c.tagline}</p>
       <ul class="chips">${c.tags.slice(0, 4).map(t => `<li>${t}</li>`).join('')}</ul>
@@ -56,8 +61,8 @@ function cardTile(c) {
   return a;
 }
 
-function renderGrid(el, cards) {
-  for (const c of cards) el.appendChild(cardTile(c));
+function renderGrid(el, cards, from) {
+  for (const c of cards) el.appendChild(cardTile(c, from));
 }
 
 function renderPresetList(el, list) {

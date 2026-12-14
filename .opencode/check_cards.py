@@ -6,10 +6,11 @@ Rules:
   data.extensions.source = the card's GitHub Pages URL
                            (https://hornysilicon.github.io/silly-cards/card.html?id=<id>)
   data.creator_notes (mirrored to top-level `creatorcomment`) =
-      the card's page HTML (site style, inline CSS, images via raw.githubusercontent),
-      generated from its docs/data.js entry. Cards with detail:'notes' keep their
-      hand-made page HTML untouched. A creator_notes that is exactly the old,
-      wrongly-injected Chub header is replaced by the generated page HTML.
+       the card's page HTML (site style, inline CSS, images via raw.githubusercontent),
+       generated from its docs/data.js entry. Cards with detail:'notes' keep their
+       hand-made page HTML untouched. A creator_notes that is exactly the old,
+       wrongly-injected Chub header — or that differs from the entry's current page
+       HTML — is replaced by the generated page HTML.
 
 With no file arguments, checks cards changed vs origin/main plus staged files.
 Exit 1 if anything is missing (after fixing, when --fix).
@@ -38,11 +39,12 @@ def changed_cards():
     staged = subprocess.run(
         ["git", "diff", "--name-only", "--diff-filter=ACMR", "--cached"],
         capture_output=True, text=True, cwd=REPO).stdout.splitlines()
-    skip = ("chub/", "docs/", "presets/", ".opencode/")
+    skip = ("chub/", "docs/", "presets/", ".opencode/", "mcp/")
     files = {f for f in vs_main + staged
              if f.endswith(".json")
              and not any(p in f for p in skip)
-             and "backup" not in f}
+             and "backup" not in f
+             and "Book_of_the_Succubi" not in f}
     return sorted(REPO / f for f in files if (REPO / f).exists())
 
 
@@ -50,10 +52,9 @@ def site_entries():
     """Parse docs/data.js -> {basename: {id, detail, ...fields for page HTML}}."""
     text = (REPO / "docs" / "data.js").read_text(encoding="utf-8")
     entries = {}
-    # A block ends at `\n  },` — or `\n  }\n` for the last entry of an array
-    # (no trailing comma); without the second alternative that entry would
-    # swallow the first entry of the next array.
-    for block in re.findall(r"\{\s*id:\s*'([^']+)'(.*?)\n  \}(?:,|\n)", text, re.S):
+    # `\},?` — the last entry of an array has no trailing comma; without the
+    # optional comma that entry would swallow the first entry of the next array.
+    for block in re.findall(r"\{\s*id:\s*'([^']+)'(.*?)\n  \},?", text, re.S):
         card_id, body = block
         # Fields end at the first cast list (characters:/party:) — the inner
         # name:/img:/line: pairs must not shadow the entry's own fields
@@ -71,11 +72,16 @@ def site_entries():
                 ch = dict(_js_strings("{" + obj + "}"))
                 if ch.get("name"):
                     chars.append(ch)
+        mcp_pkg = None
+        mm = re.search(r"mcp:\s*\{.*?pkg:\s*'([^']+)'", body, re.S)
+        if mm:
+            mcp_pkg = mm.group(1)
         entries[m.group(1).split("/")[-1]] = {
             "id": card_id,
             "detail": "notes" if re.search(r"detail:\s*'notes'", body) else None,
             "fields": fields,
             "characters": chars,
+            "mcp_pkg": mcp_pkg,
         }
     return entries
 
@@ -146,6 +152,17 @@ def page_html(entry):
                  f'<h1 style="{H1}">{name}</h1></div>')
     if tagline:
         parts.append(f'<p style="text-align:center;font-style:italic;color:#9b8578;">{tagline}</p>')
+    mcp_pkg = entry.get("mcp_pkg")
+    if mcp_pkg:
+        setup_url = f'{PAGES}?id={entry["id"]}#mcp-setup'
+        parts.append(
+            f'<div style="margin:22px 0;padding:14px 18px;background:#181110;'
+            f'border:1px solid #382823;border-left:3px solid #d9a03f;font-size:15.5px;">'
+            f'<b style="font-family:\'Cinzel\',Georgia,serif;font-size:11px;letter-spacing:2.5px;'
+            f'text-transform:uppercase;color:#d9a03f;">Requires MCP</b> &mdash; '
+            f'Needs the <code>{mcp_pkg}</code> server and an MCP-capable frontend (tested on Lumiverse). '
+            f'<a href="{setup_url}" style="color:#e2926f;">Setup guide</a></div>'
+        )
     poster = f.get("poster")
     if poster:
         parts.append(f'<p style="text-align:center;margin:26px 0;">'

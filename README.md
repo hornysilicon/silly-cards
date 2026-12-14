@@ -10,8 +10,20 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
-## VESPER
+## Malun
+*Part of the [succubi shared universe](#book-of-the-succubi).*
+*⚠️ **Requires MCP:** needs the [`@hornysilicon/malun-maze-mcp`](#the-lab--mcp-servers) server and an MCP-capable frontend (built and tested on [Lumiverse](https://github.com/prolix-oc/Lumiverse)).*
 
+*"Find the exit or I'll find you 💋" — trapped naked in a 9×9 labyrinth with an Eldritch Succubus who hunts you.*
+
+### Scenario description:
+You wake naked on a warm bed in the center of a dim stone maze, four shut doors around you and a message painted on the wall: find one of the four gates, or Malun finds you first. She's a playful Eldritch Succubus with porcelain skin, tentacle-braid hair, and a laugh echoing down the halls. Every door you shove open makes noise, not every room behind them is safe, and if she catches you she'll take everything she wants.
+
+### Notes:
+Proof of concept for an MCP-backed card. LLMs are terrible and slow at things that require computation and complex state tracking, such as a maze. Also, LLMs shouldn't really be used for things that can be scripted, so the idea of using an MCP to handle the movement calculations came to me — the server tells the LLM objectively whether the movement you're trying to do is legal or not, as well as giving Malun pathfinding when she's not on your tail. Despite the novel technical implementation of this card, I still went out of my way to make it **fun**. Requires an MCP-capable frontend (built and tested on [Lumiverse](https://github.com/prolix-oc/Lumiverse); won't work in vanilla SillyTavern without MCP tool calling) and a model that handles tool calls reliably.
+
+## VESPER
+*Also part of [The Lab](#the-lab--mcp-servers).*
 *Sub 300 token challenge. Lots of smut, some humor.*
 
 ### Scenario description:
@@ -195,6 +207,54 @@ I started this as a smut card for enjoying different extremes of CNC pov, but en
 
 ## Why not Aliens
 Pure over the top smut - this came to me while tweaking monster girls dreams and makes mgd look like bible studies. However, I found it fucking hilarious, especially if using Stab's preset, so I decided to keep it.
+
+## The Lab — MCP Servers
+
+*Experiments and things nobody asked for.* Companion MCP servers live under `mcp/` and power cards in [The Lab](https://hornysilicon.github.io/silly-cards/lab.html).
+
+### Malun Maze MCP (`@hornysilicon/malun-maze-mcp`)
+
+Stateless 9×9 maze oracle required by **[Malun](#malun)** (`succubi/Malun.json`). Handles movement legality, walls, doors, line of sight, Malun's BFS pathfinding, and rendering the live HTML fog-of-war grid. Holds no server-side state and sends nothing over the network. Source and tool docs live in [`mcp/malun-maze/`](mcp/malun-maze/README.md).
+
+**Quick start (stdio — recommended, built and tested on [Lumiverse](https://github.com/prolix-oc/Lumiverse)):**
+
+```bash
+npx -y @hornysilicon/malun-maze-mcp
+```
+
+**Lumiverse setup:**
+1. **Backend environment variables** — by default Lumiverse only allows `node`, `bun`, `deno`, `python`, and `python3` for stdio MCP servers, and package runners like `npx` also require approved packages. Add these explicit `export` lines at the start of Lumiverse's `start.sh` (or your backend environment) and restart Lumiverse:
+   ```bash
+   export MCP_STDIO_ALLOWED_COMMANDS=npx
+   export MCP_STDIO_ALLOWED_PACKAGES=@hornysilicon/malun-maze-mcp
+   ```
+2. **Settings → MCP Servers → + Add MCP Server:**
+   - **Transport:** `Stdio (Subprocess)`
+   - **Command:** `npx`
+   - **Arguments** *(comma-separated)*: `-y,@hornysilicon/malun-maze-mcp`
+   - *(Bun-only installs with no Node/npm: allow `bunx`, set **Command** to `bunx` and **Arguments** to `--bun,@hornysilicon/malun-maze-mcp`.)*
+3. **Connect & verify:** once connected, Lumiverse should discover 6 tools (`maze_move`, `maze_doors`, `maze_room`, `maze_line_of_sight`, `maze_path`, `maze_map`). Make sure tool calling is enabled for your model before starting a chat with Malun.
+
+![Lumiverse MCP Server Setup](docs/assets/images/malun/lumiverse-mcp.png)
+
+**Optional Streamable HTTP transport:**
+
+```bash
+npx -y @hornysilicon/malun-maze-mcp --http --port 8765
+```
+
+Exposes stateless Streamable HTTP at `http://127.0.0.1:8765/mcp`.
+
+**Or run locally from source (no env variables needed):**
+
+If you clone and build locally and point Lumiverse at `node` (or `bun`) with the path to `dist/index.js`, you don't need to set `MCP_STDIO_ALLOWED_COMMANDS` or `MCP_STDIO_ALLOWED_PACKAGES` — `node` and `bun` are allowed by default:
+
+```bash
+git clone https://github.com/hornysilicon/silly-cards.git
+cd silly-cards/mcp/malun-maze
+npm install && npm run build
+node dist/index.js
+```
 
 ## Lorebooks
 
