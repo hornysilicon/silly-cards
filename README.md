@@ -23,7 +23,7 @@ You wake naked on a warm bed in the center of a dim stone maze, four shut doors 
 Proof of concept for an MCP-backed card. LLMs are terrible and slow at things that require computation and complex state tracking, such as a maze. Also, LLMs shouldn't really be used for things that can be scripted, so the idea of using an MCP to handle the movement calculations came to me — the server tells the LLM objectively whether the movement you're trying to do is legal or not, as well as giving Malun pathfinding when she's not on your tail. Despite the novel technical implementation of this card, I still went out of my way to make it **fun**. Requires an MCP-capable frontend (built and tested on [Lumiverse](https://github.com/prolix-oc/Lumiverse); won't work in vanilla SillyTavern without MCP tool calling) and a model that handles tool calls reliably.
 
 ## VESPER
-
+*Also part of [The Lab](#the-lab--mcp-servers).*
 *Sub 300 token challenge. Lots of smut, some humor.*
 
 ### Scenario description:

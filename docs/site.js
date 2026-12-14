@@ -16,17 +16,18 @@ function renderDirectory(el) {
     succubi: CARDS.filter(c => inSection(c, 'succubi')).length,
     cards: CARDS.length,
     lorebooks: LOREBOOKS.length,
-    presets: PRESETS.length,
-    lab: CARDS.filter(c => inSection(c, 'lab')).length
+    presets: PRESETS.length
   };
-  const label = { succubi: 'card', cards: 'card', lorebooks: 'lorebook', presets: 'preset', lab: 'experiment' };
+  const label = { succubi: 'card', cards: 'card', lorebooks: 'lorebook', presets: 'preset' };
   for (const s of SECTIONS) {
     const n = counts[s.id];
     const a = document.createElement('a');
     a.className = 'dirent';
     a.href = s.href;
+    // No count for The Lab — its experiments are cross-listed from the other sections.
+    const kicker = s.id === 'lab' ? 'Experiments' : `${n} ${label[s.id]}${n === 1 ? '' : 's'}`;
     a.innerHTML = `
-      <div class="kicker">${n} ${label[s.id]}${n === 1 ? '' : 's'}</div>
+      <div class="kicker">${kicker}</div>
       <h2>${s.title}</h2>
       <p class="dnote">${s.note}</p>
       <div class="go">Browse</div>`;

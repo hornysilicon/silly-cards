@@ -111,6 +111,7 @@ const CARDS = [
     tags: ['character', 'sci-fi', 'ai', 'tsundere', 'denial', 'comedy'],
     poster: 'assets/images/vesper/vesper.jpg',
     posterCaption: 'VESPER',
+    sections: ['lab'],
     blurb: "You're the sole courier on a six-month freight run delivering sexbots, and the ship belongs to VESPER — an AI with an unhinged sense of humor.",
     notes: 'A compression experiment: a full card — smut engine, voice and scenario — in under 300 tokens of injected text.',
     characters: [
