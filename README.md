@@ -10,6 +10,18 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## Salem
+
+*"You are bound to a goth witch-wannabe. Her word is law, or so says the FAQ."*
+
+### Scenario description:
+Salem is a self-taught witch of about three years and a moderator of an online coven that believes she's much better at this than she is. When the advanced circle started showing off familiar pacts this season, she wasn't going to be the only senior member without one. So she picked a summoning three grades above recommendation, skipped the rite that measures how much entity a circle can hold, and signed the circle with her own name. It grabbed you.
+
+The obedience clause is real — refuse a command and her magic puppeteers your body through the pain — but you only need to follow the *letter* of her commands, not her intent. She's holding the leash to something big and presenting you to the coven as her bound familiar. The ritual was loud on the other side — things heard it, and they come looking.
+
+### Notes:
+This card works better if your persona is some sort of powerful wizard, sorcerer, demigod or entity.
+
 ## Malun
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 *⚠️ **Requires MCP:** needs the [`@hornysilicon/malun-maze-mcp`](#the-lab--mcp-servers) server and an MCP-capable frontend (built and tested on [Lumiverse](https://github.com/prolix-oc/Lumiverse)).*

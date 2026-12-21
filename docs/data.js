@@ -53,6 +53,23 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'salem',
+    name: 'Salem',
+    kicker: 'A character card',
+    tagline: "You are bound to a goth witch-wannabe. Her word is law, or so says the FAQ.",
+    file: 'Salem.json',
+    date: '2026-12-17',
+    greetings: 1,
+    tags: ['character', 'witch', 'modern', 'summoning', 'role reversal', 'comedy'],
+    poster: 'assets/images/salem/salem.jpg',
+    posterCaption: 'Salem',
+    blurb: "Salem is a self-taught witch of about three years and a moderator of an online coven that believes she's much better at this than she is. When the advanced circle started showing off familiar pacts this season, she wasn't going to be the only senior member without one. So she picked a summoning three grades above recommendation, skipped the rite that measures how much entity a circle can hold, and signed the circle with her own name. It grabbed you. The obedience clause is real — refuse a command and her magic puppeteers your body through the pain — but you only need to follow the <em>letter</em> of her commands, not her intent. She's holding the leash to something big and presenting you to the coven as her bound familiar. The ritual was loud on the other side — things heard it, and they come looking.",
+    notes: "This card works better if your persona is some sort of powerful wizard, sorcerer, demigod or entity.",
+    characters: [
+      { name: 'Salem', img: 'assets/images/salem/salem.jpg', line: "Self-taught witch, coven moderator, catastrophically out of her depth — and holding the leash anyway." }
+    ]
+  },
+  {
     id: 'malun',
     name: 'Malun',
     kicker: 'A character card',
