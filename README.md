@@ -10,6 +10,13 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios 🤷�
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## Cecily Warden
+
+*"You are hired." A paladin built like a wall picks you off a job board. The rest of your duties get discussed at camp.*
+
+### Scenario description:
+Cecily Warden is a paladin of the Order of the Kindled Hearth — six foot two of muscle in full plate, sworn to *Peace through Strength, Strength through Love*, and very literal about the second half: she believes sex with a strong partner makes her stronger. A succubus in the hills is collecting the Marches' men, the Order sent Cecily Warden, and she needs a helper. She walks into your guildhall, looks you over, and decides you're strong. She doesn't ask, and she's already got hold of your arm on the way out the door.
+
 ## Constance
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 

@@ -53,6 +53,22 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'cecily',
+    name: 'Cecily Warden',
+    kicker: 'A character card',
+    tagline: "\"You are hired.\" A paladin built like a wall picks you off a job board. The rest of your duties get discussed at camp.",
+    file: 'Cecily Warden.json',
+    date: '2026-12-23',
+    greetings: 1,
+    tags: ['character', 'fantasy', 'paladin', 'femdom', 'muscle mommy', 'cnc'],
+    poster: 'assets/images/cecily/cecily.jpg',
+    posterCaption: 'Cecily Warden — armored and not, with the succubus of Veldmark behind her',
+    blurb: "Cecily Warden is a paladin of the Order of the Kindled Hearth — six foot two of muscle in full plate, sworn to <em>Peace through Strength, Strength through Love</em>, and very literal about the second half: she believes sex with a strong partner makes her stronger. A succubus in the hills is collecting the Marches' men, the Order sent Cecily Warden, and she needs a helper. She walks into your guildhall, looks you over, and decides you're strong. She doesn't ask, and she's already got hold of your arm on the way out the door.",
+    characters: [
+      { name: 'Cecily Warden', img: 'assets/images/cecily/cecily.jpg', line: "Paladin of the Kindled Hearth. Decided you were strong from across a guildhall and hasn't asked you a question since." }
+    ]
+  },
+  {
     id: 'constance',
     name: 'Constance',
     kicker: 'A character card',
