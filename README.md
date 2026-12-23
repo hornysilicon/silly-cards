@@ -10,6 +10,17 @@ And I also seem to really like isekai or isekai-adjacent kind of scenarios ðŸ¤·â
 
 This list is also vaguely ordered from most to least recent, I like to think the most recently changed cards have higher quality. The succubi-verse cards live in the `succubi/` folder and are marked as part of the shared universe below.
 
+## Constance
+*Part of the [succubi shared universe](#book-of-the-succubi).*
+
+*"The librarian wants to know what you love. By next week there's a club for it."*
+
+### Scenario description:
+Constance is a nerdy librarian who's secretly a succubus. Can she trust you enough to show you? Sex comes easy. Trust, not really. A card where sex comes first and romance builds slowly.
+
+### Notes:
+Pick a book you're returning and she'll talk to you about it. If you don't read, edit the message so you're returning a DVD or a video game.
+
 ## Salem
 
 *"You are bound to a goth witch-wannabe. Her word is law, or so says the FAQ."*

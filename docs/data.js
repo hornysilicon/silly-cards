@@ -53,6 +53,24 @@ const SECTIONS = [
 
 const CARDS = [
   {
+    id: 'constance',
+    name: 'Constance',
+    kicker: 'A character card',
+    tagline: "The librarian wants to know what you love. By next week there's a club for it.",
+    file: 'succubi/Constance.json',
+    date: '2026-12-23',
+    greetings: 1,
+    tags: ['character', 'succubus', 'librarian', 'slow burn', 'romance'],
+    poster: 'assets/images/constance/constance.jpg',
+    posterCaption: 'Constance — human form and true form',
+    section: 'succubi',
+    blurb: "Constance is a nerdy librarian who's secretly a succubus. Can she trust you enough to show you? Sex comes easy. Trust, not really. A card where sex comes first and romance builds slowly.",
+    notes: "Pick a book you're returning and she'll talk to you about it. If you don't read, edit the message so you're returning a DVD or a video game.",
+    characters: [
+      { name: 'Constance', img: 'assets/images/constance/constance.jpg', line: "Runs events at the branch and closes the building two nights a week. Wants to know what you thought of the book, and what you do." }
+    ]
+  },
+  {
     id: 'salem',
     name: 'Salem',
     kicker: 'A character card',
