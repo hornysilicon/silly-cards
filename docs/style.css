@@ -413,6 +413,10 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   font-size: 15.5px;
 }
+/* `display: flex` above beats the `hidden` attribute, which rendered the empty
+   banner (gold left border) on every card page without an MCP block. */
+.mcp-banner[hidden] { display: none; }
+
 .mcp-banner .mcp-banner-text { flex: 1 1 220px; min-width: 0; color: var(--body); }
 .mcp-banner code, .mcp-wrap code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
