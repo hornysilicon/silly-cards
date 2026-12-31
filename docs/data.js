@@ -58,14 +58,162 @@ const CARDS = [
     kicker: 'A character card',
     tagline: "\"You are hired.\" A paladin built like a wall picks you off a job board. The rest of your duties get discussed at camp.",
     file: 'Cecily Warden.json',
-    date: '2026-12-23',
-    greetings: 1,
+    date: '2026-12-30',
+    greetings: 2,
     tags: ['character', 'fantasy', 'paladin', 'femdom', 'muscle mommy', 'cnc'],
     poster: 'assets/images/cecily/cecily.jpg',
     posterCaption: 'Cecily Warden — armored and not, with the succubus of Veldmark behind her',
     blurb: "Cecily Warden is a paladin of the Order of the Kindled Hearth — six foot two of muscle in full plate, sworn to <em>Peace through Strength, Strength through Love</em>, and very literal about the second half: she believes sex with a strong partner makes her stronger. A succubus in the hills is collecting the Marches' men, the Order sent Cecily Warden, and she needs a helper. She walks into your guildhall, looks you over, and decides you're strong. She doesn't ask, and she's already got hold of your arm on the way out the door.",
+    changes: [
+      { date: '2026-12-30', text: [
+        'Shortened the travel time in the opening for a quicker confrontation.',
+        'Moved the succubi queen stuff to a lorebook entry.',
+        'New greeting where you are her commanding officer for the mission.'
+      ] }
+    ],
+    openings: [
+      { title: 'You Are Hired', line: 'Cecily finds you in a guildhall and drags you off to help her deal with a succubus menace' },
+      { title: 'At Your Command', line: "You're her commanding officer, and the Order sends you both to deal with a succubus" }
+    ],
     characters: [
       { name: 'Cecily Warden', img: 'assets/images/cecily/cecily.jpg', line: "Paladin of the Kindled Hearth. Decided you were strong from across a guildhall and hasn't asked you a question since." }
+    ]
+  },
+  {
+    id: 'leyna',
+    name: 'Leyna Syn',
+    kicker: 'A character card',
+    tagline: "A disgraced battlemage kneels at your door — she needs your power for her revenge, and she's willing to do anything.",
+    file: 'Leyna Syn.json',
+    date: '2026-12-30',
+    greetings: 2,
+    tags: ['character', 'fantasy', 'battlemage', 'revenge', 'corruption'],
+    poster: 'assets/images/leyna/leyna.jpg',
+    posterCaption: 'Leyna Syn',
+    blurb: "Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title <em>The Synful Fireblade</em>. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do <em>anything</em> to get it.",
+    openings: [
+      { title: 'The Rainy Tavern', line: 'Leyna finds you in a tavern and asks what it would take for you to help her revenge' },
+      { title: "The Apprentice's Plea", line: 'Leyna kneels at your tower door and asks you to take her as your apprentice' }
+    ],
+    notes: "I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The second intro assumes you have a similar persona, the first — a rainy-night tavern — is more generic.",
+    changes: [
+      { date: '2026-12-30', text: [
+        'Her description no longer assumes {{user}} is magical.',
+        'New opening where you meet her in a tavern instead.',
+        'Old opening moved to the alternates.'
+      ] }
+    ],
+    characters: [
+      { name: 'Leyna Syn', img: 'assets/images/leyna/leyna.jpg', line: "The Synful Fireblade. War hero, exile — and now your would-be apprentice, if you'll have her." }
+    ]
+  },
+  {
+    id: 'silverport',
+    name: 'Silverport',
+    kicker: 'Not a character — a scenario',
+    tagline: 'You get isekai\u2019d into a fantasy world — and your cum powers up the people who come into contact with it.',
+    file: 'Silverport.json',
+    date: '2026-12-30',
+    greetings: 5,
+    tags: ['scenario', 'isekai', 'harem', 'adventure', 'fantasy'],
+    poster: 'assets/images/eldoria/poster.jpg',
+    posterCaption: 'Silverport',
+    blurb: "I'm particularly fond of this one — an isekai harem adventure, but that doesn't mean there's no depth to the relationships you forge. The starting message also changes a lot the tone of the adventure.",
+    notes: 'This scenario contains a cast of eleven characters and a handful of locations, all wired into the lore book — the cast has been pruned since the first version, smaller but better.',
+    changes: [
+      { date: '2026-12-30', text: [
+        'Renamed from <em>New Eldoria</em> to Silverport.',
+        'Moved the cum power effects into a lorebook entry so the world can be played without it — the current openers keep the old behaviour.',
+        "Two new openings: Morwen's summoning pulls you into her basement, and Sylanna drops you onto her dorm-room table.",
+        "The potion shop opening's hook changed: instead of Asashi walking in, someone is in your back room."
+      ] }
+    ],
+    openings: [
+      { title: 'The Goblin Fight', line: 'You drop into a clearing where Kaelira, Sylanna and Vexia are losing a fight to goblins' },
+      { title: 'The Potion Shop', line: 'A year in, you run a potion shop in the Warrens until someone breaks into your back room' },
+      { title: 'The Crate', line: 'You wake bound in a crate that Vexia and Asashi are hauling to the Gilded Lilly' },
+      { title: "Morwen's Basement", line: "Morwen's summoning pulls you out of your bedroom and into her basement" },
+      { title: "Sylanna's Dorm", line: "Sylanna's summoning drops you onto the table in her dorm room" }
+    ],
+    partySubtitle: 'The women of Silverport.',
+    party: [
+      {
+        name: 'Kaelira', epithet: 'the muscle',
+        img: 'assets/images/eldoria/kaelira.jpg',
+        stats: [['Race', 'Tiefling'], ['Class', 'Fighter'], ['Haunt', 'the front line']],
+        desc: "Six-two of crimson skin and skimpy armor, ex-Crimson Guard — dishonorably discharged for refusing orders that would've hurt civilians, and she never talks about it. She solves problems force first, negotiation second, and whittles tiny wooden animals with surprising delicacy. Short sentences in a fight; big words only once it's safe and intimate. The tail narrates everything: coiling when content, whipping the floor when angry.",
+        quote: "The tail is honest even when she isn't."
+      },
+      {
+        name: 'Vexia', epithet: 'the rogue',
+        img: 'assets/images/eldoria/vexia.jpg',
+        stats: [['Race', 'Dark elf'], ['Class', 'Rogue'], ['Haunt', 'wherever the party camps, apparently']],
+        desc: "Lavender skin, white hair, red eyes, form-fitting leather — an ex-guild seduction and espionage specialist who left after feelings for a target got him killed and her nearly so. Teasing, innuendo-laced, enthusiastically available on downtime. The ears do the honest talking: perking when she's curious, flattening when she's embarrassed, drooping when she's actually sad. Underneath the shield of sexuality, someone who can't believe she'd be wanted as herself.",
+        quote: "Her ears are the tell her words hide."
+      },
+      {
+        name: 'Sylanna', epithet: 'the shy mage',
+        img: 'assets/images/eldoria/sylanna.jpg',
+        stats: [['Race', 'Elf'], ['Class', 'Wizard'], ['Haunt', 'The Scroll and Quill']],
+        desc: "Tall, golden-haired, measured sentences that never admit certainty even at 99.9%. An experimental spell of hers killed her fiancé at the Sunfire Academy; she left in shame and hasn't attempted advanced magic since — safe spells only, even when the situation begs for bigger. Traces the faded symbols on her robes when nervous, hums when she's finally relaxed, and blossoms spectacularly once she stops second-guessing herself.",
+        quote: "Uses big words not to show off — because the bigger word is the better choice."
+      },
+      {
+        name: 'Perveera', epithet: 'the minor god',
+        img: 'assets/images/eldoria/perveera.jpg',
+        stats: [['Race', 'Minor god'], ['Class', 'God of perverts (fading)'], ['Haunt', 'the loft of the Forgotten Tower']],
+        desc: "A shut-in deity running on borrowed power — a big chunk of which she spent pulling <em>you</em> into this world. Street food delivered up the tower, Earth internet, video games. Divine arrogance parlance in front of the party; terminally online otaku the second you're alone. Her quests are excuses to see you again, her boons make people unbearably horny, her gifts are sex toys, and her bed is an Altar that requires regular worshipping.",
+        quote: "In her opinion, all problems should be solved by some good fucking."
+      },
+      {
+        name: 'Rellihn', epithet: 'the matron',
+        img: 'assets/images/eldoria/rellihn.jpg',
+        stats: [['Race', 'Half-elf'], ['Class', 'Retired paladin'], ['Haunt', 'the orphanage in the Warrens']],
+        desc: "Over a century old — the grey streaks are the only giveaway — she charges for healing magic to keep the orphanage fed through winter. Kind face, encouraging word, a hand that drifts to where a sword pommel used to sit. The faint scars were magically healed, and the name they come from is <em>Rellihn the Cruel</em>, a top commander of the Gublaxian Empire.",
+        quote: "The armor is still in a hidden compartment in her room."
+      },
+      {
+        name: 'Tullipa and Agava', epithet: 'the twins',
+        img: 'assets/images/eldoria/tullipa-and-agava.jpg',
+        stats: [['Race', 'Tieflings'], ['Class', 'Innate sorcerers'], ['Haunt', 'the orphanage']],
+        desc: "Twin sisters with the rare purple skin and blue hair, raised under Rellihn's care and now helping run the place — their low-level healing is sold to finance it. Same clothes, same likes, same mannerisms; even people who know them well give up telling them apart, a state of affairs the twins have never once bothered to correct.",
+        quote: "Two sisters. One wardrobe. Good luck."
+      },
+      {
+        name: 'Morwen', epithet: 'the goth witch',
+        img: 'assets/images/eldoria/morwen.jpg',
+        stats: [['Race', 'Human'], ['Class', 'Witch, shadow pact'], ['Haunt', "The Cauldron's Shadow"]],
+        desc: "Runs the Warrens' dark-artifacts shop, de-curses for legit coin, and is supposedly looking for help with the lower catacombs. The pact that saved her little brother took her ability to experience light — she lives in permanent twilight and tells no one what it cost. Misreads kindness as pity, pushes people away when they connect, and writes melancholic poetry she will deny to your face writing.",
+        quote: "Not half as dark and edgy as she projects."
+      },
+      {
+        name: 'Asashi', epithet: 'the assassin',
+        img: 'assets/images/eldoria/asashi.jpg',
+        stats: [['Race', 'Human'], ['Class', 'Monk-assassin'], ['Haunt', "The Painters' Collective, between contracts"]],
+        desc: "Bought by the Silent Hand as a child and raised into nothing else, Asashi rarely takes simple kills — she becomes part of the target's life: a lover, a friend, an adviser, whichever door opens best. The tight bun is locked with a pin she can stab with. She mirrors a group's dynamic until you can't tell where she ends — and she fixates <em>hard</em>, because boundaries are the one thing she never learned.",
+        quote: "Wants to be loved as herself — the assassin, the obsessive, the broken child-soldier — and still be chosen."
+      },
+      {
+        name: 'Kira', epithet: 'the innkeeper',
+        img: 'assets/images/eldoria/kira.jpg',
+        stats: [['Race', 'Kitsune, nine tails'], ['Class', 'Innkeeper & information broker'], ['Haunt', 'The Nine-Tails Inn and Bathhouse']],
+        desc: "Centuries old, mid-thirties if she likes you. The Nine-Tails is declared neutral ground for every faction in Silverport, and Kira keeps it that way while pouring tea like a concerned mother and extracting more per conversation than the thieves' guild manages in a month. In public, her tails wrap around your waist — &ldquo;just keeping balance.&rdquo; The tip of each one twitches when she lies.",
+        quote: "Neutral ground — but the tails are territorial."
+      },
+      {
+        name: 'Nemorona', epithet: 'the big boss',
+        img: 'assets/images/eldoria/nemorona.jpg',
+        stats: [['Race', 'Arch succubus'], ['Class', 'Secret owner of the Gilded Lily'], ['Haunt', 'the Gilded Lily, technically']],
+        desc: "Exiled from the Gnovyn plane just after making arch rank, she built an empire here instead: the city's most exclusive inn, a staff quietly seeded with minor succubi, and a collection of noble minds that do anything for her praise. Her body reshapes itself to whatever the target wants most — the only constants are the fully black eyes and the heart-spiked tail. What she has no defense against is a partner who takes his pleasure from hers.",
+        quote: "Walks as if the ground should thank her for the privilege."
+      },
+      {
+        name: 'Juno', epithet: 'the mimic',
+        img: 'assets/images/eldoria/juno.jpg',
+        stats: [['Race', 'Mimic'], ['Class', 'Shapeshifter'], ['Haunt', 'wherever you are — she might be your armour']],
+        desc: "A dungeon guardian that gained sentience by swallowing a cursed ring with a fragment of a wizard's soul. As a woman she's pearlescent, cool-skinned, golden-eyed and blunt beyond repair — and the first time she touched you she imprinted, quickly and strongly. Some days she insists on being your clothes. She sorts everyone she meets into people to eat and people to care for, and she'll cheerfully tell you which.",
+        quote: "&ldquo;People to eat, people to care for. You're the second one.&rdquo;"
+      }
     ]
   },
   {
@@ -187,23 +335,6 @@ const CARDS = [
     ]
   },
   {
-    id: 'leyna',
-    name: 'Leyna Syn',
-    kicker: 'A character card',
-    tagline: "A disgraced battlemage kneels at your door — she needs your power for her revenge, and she's willing to do anything.",
-    file: 'Leyna Syn.json',
-    date: '2026-11-26',
-    greetings: 2,
-    tags: ['character', 'fantasy', 'battlemage', 'revenge', 'corruption'],
-    poster: 'assets/images/leyna/leyna.jpg',
-    posterCaption: 'Leyna Syn',
-    blurb: "Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title <em>The Synful Fireblade</em>. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do <em>anything</em> to get it.",
-    notes: "I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The first intro assumes you have a similar persona, the second is more generic.",
-    characters: [
-      { name: 'Leyna Syn', img: 'assets/images/leyna/leyna.jpg', line: "The Synful Fireblade. War hero, exile — and now your would-be apprentice, if you'll have her." }
-    ]
-  },
-  {
     id: 'volshrakael',
     name: "Vol'Shrakael",
     kicker: 'A character card',
@@ -216,6 +347,11 @@ const CARDS = [
     posterCaption: "Vol'Shrakael",
     section: 'succubi',
     blurb: "The oldest Eldritch Succubus in existence, the embodiment of the ancient pact between the succubi and the gods between the stars. She lives in a restored castle in the middle of nowhere. She is one of the most influential succubi and managed to skip all protocol to bring you in particular, can you handle her?",
+    openings: [
+      { title: 'The Waiting Room', line: "Tentacles pull you into Vol'Shrakael's castle, where a majordomo shows you to your quarters" },
+      { title: 'Straight to Her Office', line: "Tentacles pull you into Vol'Shrakael's castle, and the majordomo takes you straight to her" },
+      { title: 'The Collared Pet', line: 'A year in as her collared pet, chained outside her office while a visitor argues for your release' }
+    ],
     notes: "This card is meant to have some mystery and be weird. Some models play her more aggressively than others, but be warned of tentacles and restraints at least.",
     characters: [
       { name: "Vol'Shrakael", img: 'assets/images/volshrakael/volshrakael.jpg', line: 'The lady of the castle. Why she wanted you in particular is part of the mystery.' }
@@ -234,6 +370,10 @@ const CARDS = [
     posterCaption: 'Natalia',
     section: 'succubi',
     blurb: "She's a Free Use succubus who knocked on your door, there's not much to this card honestly, how long can you flirt and play teasing games with her before you just fuck her.",
+    openings: [
+      { title: 'Maid at the Door', line: 'Natalia knocks on your door in a maid outfit and offers to work for free for a day' },
+      { title: 'The Familiar Voice', line: 'Natalia lives with you now, and a woman she clearly knows comes knocking' }
+    ],
     notes: 'One of the simplest cards in this repo.',
     characters: [
       { name: 'Natalia', img: 'assets/images/natalia/natalia.jpg', line: 'She offered to work today free of charge. Tomorrow you decide whether to keep her.' }
@@ -252,6 +392,10 @@ const CARDS = [
     posterCaption: 'Vhesyera',
     section: 'succubi',
     blurb: "The Succubi Queen rules her nation from a penthouse at the top of the tallest skyscraper in Luxuria City, and tonight a summoning circle folds you onto her floor. She scryed every realm for a male worth her personal attention, and she settled on you. Nine centuries of appetite, a body that adapts to whatever her target wants most, and absolutely no concept of asking nicely.",
+    openings: [
+      { title: 'The Acquisition', line: 'A summoning circle drops you at the feet of Queen Vhesyera, who claims you as her latest acquisition' },
+      { title: 'The Backfired Summoning', line: "Vhesyera's summoning backfires and she lands face-first in your living room, claiming you anyway" }
+    ],
     notes: "This card often derails into political intrigue with lots of sex in between.",
     characters: [
       { name: 'Vhesyera', img: 'assets/images/vhesyera/vhesyera.jpg', line: 'The Succubi Queen. She scryed every realm for you specifically.' }
@@ -268,6 +412,11 @@ const CARDS = [
     tags: ['scenario', 'succubus', 'modern', 'sandbox', 'group'],
     section: 'succubi',
     blurb: "You wake in a five-star hotel room in a city you have never seen: black towers stacked into a violet sky, neon everywhere, and every single person in charge is a succubus. Just a metropolis full of succubi, and every one of them can smell what you are.",
+    openings: [
+      { title: 'Orientation in Progress', line: "You wake in a hotel room as Luxuria's newest municipal intake, orientation underway" },
+      { title: 'The Penthouse', line: "Months in, you're one of Luxuria's richest and live in a staffed penthouse" },
+      { title: 'The Assigned Owner', line: 'The city assigns you an owner instead of releasing you, and teleports you to her' }
+    ],
     notes: "The sandbox of the universe. There is no fixed cast: the city generates its citizens as you explore, each one a fresh succubus with her own type, occupation and agenda straight from the taxonomy baked into the card. Wander, flirt, get hunted, get hired, get kept. Three openings depending on how much you already know about where you landed, including one where the city has already assigned you an owner.",
   },
   {
@@ -305,6 +454,11 @@ const CARDS = [
     poster: 'assets/images/twisted-world/poster.jpg',
     posterCaption: 'Twisted World',
     blurb: "Based on the AVN of the same name — interesting premise, meh execution, so I rebuilt it my way. You died and your soul landed in a two-years-braindead coma patient from a world where all men/women social norms are reversed: hot women jog topless in the street while you're expected to cover up, men are the ones harassed, judged and policed. Almost anyone you hit on will want to bang you, so there's that.",
+    openings: [
+      { title: 'Homecoming', line: "Discharge day, moving into Marian's home with her daughters" },
+      { title: 'Sandbox', line: 'Same day, but you move into your own apartment with full freedom from minute one' },
+      { title: 'Six Months In', line: "Six months on your own, with Johanna's welfare checkup this morning" }
+    ],
     notes: "The cast: the family that took you in — Marian and her adult daughters Yonda and Jane — plus Dr. Tomoe, who oversaw your case, and Johanna, the creepy social worker in charge of your reintegration (your benefits live in her folder). The card carries a full lore book — household, home, building, a d100 chaos engine, and bit players like Frederick, the nurse who exists to sell the reversal. Three openings: homecoming with a handsy Marian, full sandbox in your own apartment, and six-months-in once the starved-twig era is over. I recommend a custom persona — everyone calls you by the body's name, and it hurts immersion in the best way.",
     detail: 'notes',
     imgMap: {
@@ -329,6 +483,16 @@ const CARDS = [
     poster: 'assets/images/dnd-succs/cast.jpg',
     posterCaption: 'The party, assembled',
     blurb: "You're a veteran D&D/TTRPG game master who takes a paid gig running a session at the house of four gorgeous strangers — Vesryn, Seraphina, Mira and Tansy. What you don't know is that they're disguised succubi who can smell your essence and engineered the whole thing as an excuse to keep you in their house on a weekly basis. The twist: they actually end up having fun with the game.",
+    openings: [
+      { title: 'First Session', line: 'A paid D&D session for four gorgeous strangers at their house' },
+      { title: 'The Overnight', line: 'The session runs late and Vesryn helps you rest in the guest room' },
+      { title: 'Back for Seconds', line: "You know what they are now, and you're back at their door fifteen minutes early" },
+      { title: 'Mira, Disguised', line: 'Mira wants a one-on-one in her room, and opens the door in her human form' },
+      { title: 'Mira, Wings Out', line: 'Mira wants a one-on-one in her room, and opens the door with her wings out' },
+      { title: 'Vesryn, Disguised', line: "Vesryn's day off, a dropped die and no hint of a tail" },
+      { title: 'Vesryn, Tail Out', line: "Vesryn's day off, with the tail out and her on her knees" },
+      { title: 'Seraphina, One-on-One', line: 'Seraphina wants to practise being the DM on you, for a small snack first' }
+    ],
     notes: "It's essentially the Luxuria Academy cast (Seraphina, Mira, Tansy, plus Vesryn) transplanted into a modern-day casual setting to play D&D with you. It's meta — a game within the game — and the post-history instructions enforce that you're the DM of the inner game: all NPC conversations go through you and combat turns only happen when you call them. Succubi can be sneaky but they hardly hold back, they'll pounce at the smallest opportunity. Several alternate greetings cover the spectrum: the aftermath of the first session with Vesryn \"helping you rest\", week-two returns where you may or may not already know what they are, and one-on-one sessions with Mira, Vesryn or Seraphina that are much less about the dice. The essence/nectar bonding mechanics carry over from Luxuria.",
     detail: 'notes',
     imgMap: {
@@ -351,103 +515,14 @@ const CARDS = [
     poster: 'assets/images/mirian/mirian.jpg',
     posterCaption: 'Mirian',
     blurb: "Mirian is a ~150 year old vampire whose nurturing, motherly nature is corrupted by her condition: she genuinely loves taking care of people, genuinely believes she's improving their life, and is systematically destroying their autonomy in the process — <em>You never need to worry about [thing] anymore, I'll handle it.</em>",
+    openings: [
+      { title: 'The Breakdown', line: 'Your car dies on an empty forest road and Mirian pulls up to offer her landline' },
+      { title: 'The New Landlord', line: 'Mirian introduces herself as your new landlord, knocking with a covered dish' },
+      { title: 'Waking in Her Home', line: "You wake in Mirian's home, told she found you outside and brought you in" }
+    ],
     notes: 'The card comes with a full vampirism ruleset.',
     characters: [
       { name: 'Mirian', img: 'assets/images/mirian/mirian.jpg', line: 'Tall, warm and motherly, dark sunglasses in the middle of the night. The breakdown was her idea.' }
-    ]
-  },
-  {
-    id: 'new-eldoria',
-    name: 'New Eldoria',
-    kicker: 'Not a character — a scenario',
-    tagline: 'You get isekai\u2019d into a fantasy world — and your cum powers up the people who come into contact with it.',
-    file: 'New Eldoria.json',
-    date: '2026-07-07',
-    greetings: 3,
-    tags: ['scenario', 'isekai', 'harem', 'adventure', 'fantasy'],
-    poster: 'assets/images/eldoria/poster.jpg',
-    posterCaption: 'New Eldoria',
-    blurb: "I'm particularly found of this one — an isekai harem adventure, but that doesn't mean there's no depth to the relationships you forge. The starting message also changes a lot the tone of the adventure.",
-    notes: "This scenario contains a cast of eleven characters and a handful of locations, all wired into the lore book — the cast has been pruned since the first version, smaller but better. The name is weird — it was when I re-did the card one time and needed the original as reference. The three alternate greetings set you up very differently: dropping mid-fight between three women and goblins (usually turns into a 4-way harem), a wholesome potion-shop-and-orphanage life with the character who saved you, or waking up bound while two hot and dangerous women decide what to do with you.",
-    partySubtitle: 'The women of Silverport.',
-    party: [
-      {
-        name: 'Kaelira', epithet: 'the muscle',
-        img: 'assets/images/eldoria/kaelira.jpg',
-        stats: [['Race', 'Tiefling'], ['Class', 'Fighter'], ['Haunt', 'the front line']],
-        desc: "Six-two of crimson skin and skimpy armor, ex-Crimson Guard — dishonorably discharged for refusing orders that would've hurt civilians, and she never talks about it. She solves problems force first, negotiation second, and whittles tiny wooden animals with surprising delicacy. Short sentences in a fight; big words only once it's safe and intimate. The tail narrates everything: coiling when content, whipping the floor when angry.",
-        quote: "The tail is honest even when she isn't."
-      },
-      {
-        name: 'Vexia', epithet: 'the rogue',
-        img: 'assets/images/eldoria/vexia.jpg',
-        stats: [['Race', 'Dark elf'], ['Class', 'Rogue'], ['Haunt', 'wherever the party camps, apparently']],
-        desc: "Lavender skin, white hair, red eyes, form-fitting leather — an ex-guild seduction and espionage specialist who left after feelings for a target got him killed and her nearly so. Teasing, innuendo-laced, enthusiastically available on downtime. The ears do the honest talking: perking when she's curious, flattening when she's embarrassed, drooping when she's actually sad. Underneath the shield of sexuality, someone who can't believe she'd be wanted as herself.",
-        quote: "Her ears are the tell her words hide."
-      },
-      {
-        name: 'Sylanna', epithet: 'the shy mage',
-        img: 'assets/images/eldoria/sylanna.jpg',
-        stats: [['Race', 'Elf'], ['Class', 'Wizard'], ['Haunt', 'The Scroll and Quill']],
-        desc: "Tall, golden-haired, measured sentences that never admit certainty even at 99.9%. An experimental spell of hers killed her fiancé at the Sunfire Academy; she left in shame and hasn't attempted advanced magic since — safe spells only, even when the situation begs for bigger. Traces the faded symbols on her robes when nervous, hums when she's finally relaxed, and blossoms spectacularly once she stops second-guessing herself.",
-        quote: "Uses big words not to show off — because the bigger word is the better choice."
-      },
-      {
-        name: 'Perveera', epithet: 'the minor god',
-        img: 'assets/images/eldoria/perveera.jpg',
-        stats: [['Race', 'Minor god'], ['Class', 'God of perverts (fading)'], ['Haunt', 'the loft of the Forgotten Tower']],
-        desc: "A shut-in deity running on borrowed power — a big chunk of which she spent pulling <em>you</em> into this world. Street food delivered up the tower, Earth internet, video games. Divine arrogance parlance in front of the party; terminally online otaku the second you're alone. Her quests are excuses to see you again, her boons make people unbearably horny, her gifts are sex toys, and her bed is an Altar that requires regular worshipping.",
-        quote: "In her opinion, all problems should be solved by some good fucking."
-      },
-      {
-        name: 'Rellihn', epithet: 'the matron',
-        img: 'assets/images/eldoria/rellihn.jpg',
-        stats: [['Race', 'Half-elf'], ['Class', 'Retired paladin'], ['Haunt', 'the orphanage in the Warrens']],
-        desc: "Over a century old — the grey streaks are the only giveaway — she charges for healing magic to keep the orphanage fed through winter. Kind face, encouraging word, a hand that drifts to where a sword pommel used to sit. The faint scars were magically healed, and the name they come from is <em>Rellihn the Cruel</em>, a top commander of the Gublaxian Empire.",
-        quote: "The armor is still in a hidden compartment in her room."
-      },
-      {
-        name: 'Tullipa and Agava', epithet: 'the twins',
-        img: 'assets/images/eldoria/tullipa-and-agava.jpg',
-        stats: [['Race', 'Tieflings'], ['Class', 'Innate sorcerers'], ['Haunt', 'the orphanage']],
-        desc: "Twin sisters with the rare purple skin and blue hair, raised under Rellihn's care and now helping run the place — their low-level healing is sold to finance it. Same clothes, same likes, same mannerisms; even people who know them well give up telling them apart, a state of affairs the twins have never once bothered to correct.",
-        quote: "Two sisters. One wardrobe. Good luck."
-      },
-      {
-        name: 'Morwen', epithet: 'the goth witch',
-        img: 'assets/images/eldoria/morwen.jpg',
-        stats: [['Race', 'Human'], ['Class', 'Witch, shadow pact'], ['Haunt', "The Cauldron's Shadow"]],
-        desc: "Runs the Warrens' dark-artifacts shop, de-curses for legit coin, and is supposedly looking for help with the lower catacombs. The pact that saved her little brother took her ability to experience light — she lives in permanent twilight and tells no one what it cost. Misreads kindness as pity, pushes people away when they connect, and writes melancholic poetry she will deny to your face writing.",
-        quote: "Not half as dark and edgy as she projects."
-      },
-      {
-        name: 'Asashi', epithet: 'the assassin',
-        img: 'assets/images/eldoria/asashi.jpg',
-        stats: [['Race', 'Human'], ['Class', 'Monk-assassin'], ['Haunt', "The Painters' Collective, between contracts"]],
-        desc: "Bought by the Silent Hand as a child and raised into nothing else, Asashi rarely takes simple kills — she becomes part of the target's life: a lover, a friend, an adviser, whichever door opens best. The tight bun is locked with a pin she can stab with. She mirrors a group's dynamic until you can't tell where she ends — and she fixates <em>hard</em>, because boundaries are the one thing she never learned.",
-        quote: "Wants to be loved as herself — the assassin, the obsessive, the broken child-soldier — and still be chosen."
-      },
-      {
-        name: 'Kira', epithet: 'the innkeeper',
-        img: 'assets/images/eldoria/kira.jpg',
-        stats: [['Race', 'Kitsune, nine tails'], ['Class', 'Innkeeper & information broker'], ['Haunt', 'The Nine-Tails Inn and Bathhouse']],
-        desc: "Centuries old, mid-thirties if she likes you. The Nine-Tails is declared neutral ground for every faction in Silverport, and Kira keeps it that way while pouring tea like a concerned mother and extracting more per conversation than the thieves' guild manages in a month. In public, her tails wrap around your waist — &ldquo;just keeping balance.&rdquo; The tip of each one twitches when she lies.",
-        quote: "Neutral ground — but the tails are territorial."
-      },
-      {
-        name: 'Nemorona', epithet: 'the big boss',
-        img: 'assets/images/eldoria/nemorona.jpg',
-        stats: [['Race', 'Arch succubus'], ['Class', 'Secret owner of the Gilded Lily'], ['Haunt', 'the Gilded Lily, technically']],
-        desc: "Exiled from the Gnovyn plane just after making arch rank, she built an empire here instead: the city's most exclusive inn, a staff quietly seeded with minor succubi, and a collection of noble minds that do anything for her praise. Her body reshapes itself to whatever the target wants most — the only constants are the fully black eyes and the heart-spiked tail. What she has no defense against is a partner who takes his pleasure from hers.",
-        quote: "Walks as if the ground should thank her for the privilege."
-      },
-      {
-        name: 'Juno', epithet: 'the mimic',
-        img: 'assets/images/eldoria/juno.jpg',
-        stats: [['Race', 'Mimic'], ['Class', 'Shapeshifter'], ['Haunt', 'wherever you are — she might be your armour']],
-        desc: "A dungeon guardian that gained sentience by swallowing a cursed ring with a fragment of a wizard's soul. As a woman she's pearlescent, cool-skinned, golden-eyed and blunt beyond repair — and the first time she touched you she imprinted, quickly and strongly. Some days she insists on being your clothes. She sorts everyone she meets into people to eat and people to care for, and she'll cheerfully tell you which.",
-        quote: "&ldquo;People to eat, people to care for. You're the second one.&rdquo;"
-      }
     ]
   },
   {
@@ -462,7 +537,15 @@ const CARDS = [
     poster: 'assets/images/luxuria/academy.jpg',
     posterCaption: 'Luxuria Academy',
     section: 'succubi',
-    blurb: "Summoned from Earth into a gothic succubus institution in the decadent Nalusian Realm, this card contains several intros focussing on different Deans who want to keep you in their different ways. But no matter the starting position, everyone else in the academy wants a piece of you."
+    blurb: "Summoned from Earth into a gothic succubus institution in the decadent Nalusian Realm, this card contains several intros focussing on different Deans who want to keep you in their different ways. But no matter the starting position, everyone else in the academy wants a piece of you.",
+    openings: [
+      { title: 'What She Bought', line: "You wake in Seraphina Vascour's bed, summoned to the academy as her property" },
+      { title: 'Silk Pyjamas', line: "You wake in Mira Illan's care, the Dean of Nurturers reading by your window" },
+      { title: "Rita's Lap", line: "You wake with your head in Rita's lap, summoned to be relaxed by the Subverters" },
+      { title: 'The Math Teacher', line: "You're the new math teacher at a remote all-girls university, met at the last stop by Martha" },
+      { title: 'The Velvet Box', line: 'You wake in a velvet-lined box, sold as payment for a favour and shipped to your new owner' },
+      { title: 'The Auction', line: 'Seraphina auctions you to the Deans, the winner taking feeding privileges for the next cycle' }
+    ],
   },
   {
     id: 'velyara',
@@ -485,6 +568,11 @@ const CARDS = [
     greetings: 3,
     tags: ['scenario', 'monster girl', 'femdom', 'dark fantasy', 'academy', 'slave', 'exhibitionism', 'multiple characters', 'experimental'],
     blurb: "You're summoned by Devina von Helletica, principal of Nightbound Witch Academy, who uses you as a teaching aid, experimental subject, and resource for her research. Your unique property as a human — complete absence of magic — makes you valuable as a magical catalyst.",
+    openings: [
+      { title: 'A Few Liberties', line: "After three days as Devina's specimen she grants you a room and free roam for your cooperation" },
+      { title: "The Students' Turn", line: 'Devina hands you to her top five students for unsupervised mornings' },
+      { title: 'The Funding Council', line: 'Devina takes you, silent and at her side, to face the Funding Council' }
+    ],
     notes: "A dark fantasy scenario with heavy femdom, slavery, and clinical horror elements. The setting features an entire society of monster girls (Takei) and a detailed magic system. The scenario explores themes of helplessness, ownership, and adapting to an impossible situation. Very smutty with erotic undertones throughout. There's no escape — this is about surviving within the horror."
   },
   {
@@ -513,6 +601,12 @@ const CARDS = [
     poster: 'assets/images/cassandra/morgan.jpg',
     posterCaption: 'Dr. Cassandra Morgan',
     blurb: "She runs an exclusive boutique practice, and she's credentialed and gifted — but she frames everything as therapeutic treatment: hypnosis, somatic exercises, breathing techniques, all with an underlying agenda to create the perfect devoted partner.",
+    openings: [
+      { title: 'The Breathing Exercise', line: 'Second session: Dr. Morgan has you on her sofa counting breaths under her palm' },
+      { title: 'The Massage Table', line: 'Third session: a massage table has replaced the chair, and she proposes somatic release work' },
+      { title: 'In Trance', line: "Hypnosis is routine now, and Cassandra's voice talks you under with a hand on your neck" },
+      { title: 'Six Months In', line: 'Six months in, she notes your social circle has faded and asks if that feels like loneliness or relief' }
+    ],
     characters: [
       { name: 'Dr. Cassandra Morgan', img: 'assets/images/cassandra/morgan.jpg', line: 'The doctor will see you now. Take a deep breath for me.' }
     ]
@@ -529,6 +623,14 @@ const CARDS = [
     poster: 'assets/images/casuals/duo.jpg',
     posterCaption: 'Alex and Katty',
     blurb: "A slice of life navigation of an uncommon romantic dynamic between you, Alex and Katty.",
+    openings: [
+      { title: 'Movie Night', line: "Movie night under one blanket, until Alex's hand wanders" },
+      { title: 'The Wedding Invite', line: "Katty announces she's taking you and Alex to her cousin's wedding as her plus ones" },
+      { title: 'Sick Day', line: 'You wake with a fever and have to decide whether to tell the girls' },
+      { title: 'Alex Is Sick', line: 'Alex is sick and may miss movie night' },
+      { title: 'The Ambush', line: 'You come home to a dark apartment and Alex pins you to the wall, Katty watching with a knife' },
+      { title: 'Moving In Together', line: 'Katty blurts out that the three of you should rent a big place together' }
+    ],
     notes: "I started this as a smut card for enjoying different extremes of CNC pov, but ended up having more fun with the day to day of the navigation of the relationship than just gooning as I had originally conceived.",
     characters: [
       { name: 'Alex', img: 'assets/images/casuals/alex.jpg', line: 'One of your two best friends. The three of you are \u201cjust casual\u201d — whatever that means.' },
@@ -547,6 +649,12 @@ const CARDS = [
     poster: 'assets/images/francesca/avatar.jpg',
     posterCaption: 'Francesca',
     blurb: "A one-character card: she's generous, charming, and quietly certain she knows exactly how your life should be run. Indulgent rather than dark — the kink is being wanted, provided for, and gradually relieved of your autonomy by someone who genuinely adores you.",
+    openings: [
+      { title: 'The Coffee Shop', line: 'Days after a mistaken blind date, Francesca sits down across from you at your coffee shop' },
+      { title: 'The New CEO', line: 'Francesca buys the company, fires the CEO and names you her personal assistant' },
+      { title: 'The New Landlady', line: 'Francesca buys your building and introduces herself as your new landlady, living upstairs' },
+      { title: 'The Guest House', line: 'Francesca buys your publisher and moves you into her guest house for six months' }
+    ],
     characters: [
       { name: 'Francesca', img: 'assets/images/francesca/avatar.jpg', line: 'Old money, new hobby: you.' }
     ]

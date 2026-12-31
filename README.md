@@ -17,6 +17,60 @@ This list is also vaguely ordered from most to least recent, I like to think the
 ### Scenario description:
 Cecily Warden is a paladin of the Order of the Kindled Hearth — six foot two of muscle in full plate, sworn to *Peace through Strength, Strength through Love*, and very literal about the second half: she believes sex with a strong partner makes her stronger. A succubus in the hills is collecting the Marches' men, the Order sent Cecily Warden, and she needs a helper. She walks into your guildhall, looks you over, and decides you're strong. She doesn't ask, and she's already got hold of your arm on the way out the door.
 
+### Openings:
+One main greeting and one alternate:
+- **You Are Hired** — Cecily finds you in a guildhall and drags you off to help her deal with a succubus menace
+- **At Your Command** — You're her commanding officer, and the Order sends you both to deal with a succubus
+
+### Changelog:
+- 2026-12-30
+  - Shortened the travel time in the opening for a quicker confrontation.
+  - Moved the succubi queen stuff to a lorebook entry.
+  - New greeting where you are her commanding officer for the mission.
+
+## Leyna Syn
+
+### Scenario description:
+Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title _The Synful Fireblade_. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do _anything_ to get it.
+
+### Openings:
+One main greeting and one alternate:
+- **The Rainy Tavern** — Leyna finds you in a tavern and asks what it would take for you to help her revenge
+- **The Apprentice's Plea** — Leyna kneels at your tower door and asks you to take her as your apprentice
+
+### Notes:
+I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The second intro assumes you have a similar persona, the first — a rainy-night tavern — is more generic.
+
+### Changelog:
+- 2026-12-30
+  - Her description no longer assumes {{user}} is magical.
+  - New opening where you meet her in a tavern instead.
+  - Old opening moved to the alternates.
+
+## Silverport
+I'm particularly fond of this one, it's a scenario where you get isekai'd into a fantasy world and your cum powers up the people who come in contact with it.
+
+This scenario contains several characters and locations.
+
+### Openings:
+One main greeting and four alternates:
+- **The Goblin Fight** — You drop into a clearing where Kaelira, Sylanna and Vexia are losing a fight to goblins
+- **The Potion Shop** — A year in, you run a potion shop in the Warrens until someone breaks into your back room
+- **The Crate** — You wake bound in a crate that Vexia and Asashi are hauling to the Gilded Lilly
+- **Morwen's Basement** — Morwen's summoning pulls you out of your bedroom and into her basement
+- **Sylanna's Dorm** — Sylanna's summoning drops you onto the table in her dorm room
+
+
+### Notes
+This is supposed to be a isekai harem adventure, but doesn't mean there's no depth to the relationships you forge. The starting message also changes a lot the tone of the adventure.
+
+### Changelog:
+- 2026-12-30
+  - Renamed from *New Eldoria* to Silverport.
+  - Moved the cum power effects into a lorebook entry so the world can be played without it — the current openers keep the old behaviour.
+  - Two new openings: Morwen's summoning pulls you into her basement, and Sylanna drops you onto her dorm-room table.
+  - The potion shop opening's hook changed: instead of Asashi walking in, someone is in your back room.
+
 ## Constance
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 
@@ -70,19 +124,17 @@ One conference in Warsaw, one conversation that ran until four in the morning, a
 ### Notes:
 The girlfriend lives in a lorebook entry that only activates on the exact phrase "Camila the gf" — planted as a hidden HTML comment in the first message — so she's fully in play for the affair, but never bleeds into other scenarios (future alt greetings just leave the comment out). Sofiya is persona-agnostic: whoever you were in that hotel bar, she decided you're worth keeping. Smut-forward with a possessive-romantic undertow.
 
-## Leyna Syn
-
-### Scenario description:
-Third daughter of a minor house, Leyna was raised to be a political pawn in marriage — so she made herself into something else: a battlemage, equal parts enchanted sword and evocation fire, good enough to earn a war record and the title _The Synful Fireblade_. When the war ended, the king she served quietly executed her family and handed their lands to a rival house, and the war hero became an exile with nothing but her blade and a grudge. Now she's tracked you down, because her revenge needs a power like yours — and she's willing to do _anything_ to get it.
-
-### Notes:
-I strongly suggest having a detailed persona with a reason why she'd need your help — I personally play her as a powerful wizard she wants to learn from to get stronger, corrupting her body and mind as I help her 😈 The first intro assumes you have a similar persona, the second is more generic.
-
 ## Vol'Shrakael
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 
 ### Scenario description:
 You're at home doing your normal things when a tear in reality opens in front of you and tentacles pull you through, into the waiting room of a restored castle in the middle of nowhere. She is one of the most influential succubi and managed to skip all protocol to bring you in particular, can you handle her?
+
+### Openings:
+One main greeting and two alternates:
+- **The Waiting Room** — Tentacles pull you into Vol'Shrakael's castle, where a majordomo shows you to your quarters
+- **Straight to Her Office** — Tentacles pull you into Vol'Shrakael's castle, and the majordomo takes you straight to her
+- **The Collared Pet** — A year in as her collared pet, chained outside her office while a visitor argues for your release
 
 ### Notes:
 This card is meant to have some mystery and be weird. Some models play her more aggressively than others, but be warned of tentacles and restraints at least.
@@ -93,6 +145,11 @@ This card is meant to have some mystery and be weird. Some models play her more 
 ### Scenario description:
 She's a Free Use succubus who knocked on your door, there's not much to this card honestly, how long can you flirt and play teasing games with her before you just fuck her.
 
+### Openings:
+One main greeting and one alternate:
+- **Maid at the Door** — Natalia knocks on your door in a maid outfit and offers to work for free for a day
+- **The Familiar Voice** — Natalia lives with you now, and a woman she clearly knows comes knocking
+
 ### Notes:
 One of the simplest cards in this repo.
 
@@ -102,6 +159,11 @@ One of the simplest cards in this repo.
 ### Scenario description:
 The Succubi Queen rules her nation from a penthouse at the top of the tallest skyscraper in Luxuria City, and tonight a summoning circle folds you onto her floor. She scryed every realm for a male worth her personal attention, and she settled on you. Nine centuries of appetite, a body that adapts to whatever her target wants most, and absolutely no concept of asking nicely.
 
+### Openings:
+One main greeting and one alternate:
+- **The Acquisition** — A summoning circle drops you at the feet of Queen Vhesyera, who claims you as her latest acquisition
+- **The Backfired Summoning** — Vhesyera's summoning backfires and she lands face-first in your living room, claiming you anyway
+
 ### Notes:
 This card often derails into political intrigue with lots of sex in between.
 
@@ -110,6 +172,12 @@ This card often derails into political intrigue with lots of sex in between.
 
 ### Scenario description:
 You wake in a five-star hotel room in a city you have never seen: black towers stacked into a violet sky, neon everywhere, and every single person in charge is a succubus. Just a metropolis full of succubi, and every one of them can smell what you are.
+
+### Openings:
+One main greeting and two alternates:
+- **Orientation in Progress** — You wake in a hotel room as Luxuria's newest municipal intake, orientation underway
+- **The Penthouse** — Months in, you're one of Luxuria's richest and live in a staffed penthouse
+- **The Assigned Owner** — The city assigns you an owner instead of releasing you, and teleports you to her
 
 ### Notes:
 The sandbox of the universe. There is no fixed cast: the city generates its citizens as you explore, each one a fresh succubus with her own type, occupation and agenda straight from the taxonomy baked into the card. Wander, flirt, get hunted, get hired, get kept. Three openings depending on how much you already know about where you landed, including one where the city has already assigned you an owner.
@@ -135,18 +203,35 @@ There are 3 opening messages:
 - You just woke up but you go to your own appartment, full sandbox mode.
 - You've been living on your own for 6 months now, you're not an starved twig anymore.
 
+### Openings:
+One main greeting and two alternates:
+- **Homecoming** — Discharge day, moving into Marian's home with her daughters
+- **Sandbox** — Same day, but you move into your own apartment with full freedom from minute one
+- **Six Months In** — Six months on your own, with Johanna's welfare checkup this morning
+
 ### Notes:
 I recommend using a custom persona for this depending on how much info you usually place on the persona, for extra immersion everyone should be calling by a different name than what you're used to because it's the name of the OJ'owner of the body.
 Fun stuff that has happened to me while playing this:
 - I was fined for wearing shorts too shorts.
 - Got "womanhandled" by neighbours who wanted to write their phone number on my hand.
-- Became a Twitch thott 
+- Became a Twitch thott
 
 ## D&D Succs
 *Part of the [succubi shared universe](#book-of-the-succubi).*
 
 ### Scenario description:
 You're a veteran D&D/TTRPG game master who takes a paid gig running a session at the house of four gorgeous strangers — Vesryn, Seraphina, Mira and Tansy. What you don't know is that they're disguised succubi who can smell your essence and engineered the whole thing as an excuse to keep you in their house on a weekly basis. The twist: they actually end up having fun with the game.
+
+### Openings:
+One main greeting and seven alternates:
+- **First Session** — A paid D&D session for four gorgeous strangers at their house
+- **The Overnight** — The session runs late and Vesryn helps you rest in the guest room
+- **Back for Seconds** — You know what they are now, and you're back at their door fifteen minutes early
+- **Mira, Disguised** — Mira wants a one-on-one in her room, and opens the door in her human form
+- **Mira, Wings Out** — Mira wants a one-on-one in her room, and opens the door with her wings out
+- **Vesryn, Disguised** — Vesryn's day off, a dropped die and no hint of a tail
+- **Vesryn, Tail Out** — Vesryn's day off, with the tail out and her on her knees
+- **Seraphina, One-on-One** — Seraphina wants to practise being the DM on you, for a small snack first
 
 ### Notes:
 This is a scenario card, not a character. It's essentially the Luxuria Academy cast (Seraphina, Mira, Tansy, plus Vesryn) transplanted into a modern-day casual setting to play D&D with you. It's meta — a game within the game — and the post-history instructions enforce that you're the DM of the inner game: all NPC conversations go through you and combat turns only happen when you call them. Succubi can be sneaky but they hardly hold back, they'll pounce at the smallest opportunity. Several alternate greetings cover the spectrum: the aftermath of the first session with Vesryn "helping you rest", week-two returns where you may or may not already know what they are, and one-on-one sessions with Mira, Vesryn or Seraphina that are much less about the dice. The essence/nectar bonding mechanics carry over from Luxuria.
@@ -155,6 +240,12 @@ This is a scenario card, not a character. It's essentially the Luxuria Academy c
 
 ### Scenario description:
 Mirian is a ~150 year old vampire whose nurturing, motherly nature is corrupted by her condition: she genuinely loves taking care of people, genuinely believes she's improving their life, and is systematically destroying their autonomy in the process — _You never need to worry about [thing] anymore, I'll handle it._
+
+### Openings:
+One main greeting and two alternates:
+- **The Breakdown** — Your car dies on an empty forest road and Mirian pulls up to offer her landline
+- **The New Landlord** — Mirian introduces herself as your new landlord, knocking with a covered dish
+- **Waking in Her Home** — You wake in Mirian's home, told she found you outside and brought you in
 
 ### Notes:
 The card comes with a full vampirism ruleset.
@@ -165,10 +256,25 @@ The card comes with a full vampirism ruleset.
 ### Scenario description:
 Summoned from Earth into a gothic succubus institution in the decadent Nalusian Realm, this card contains several intros focussing on different Deans who want to keep you in their different ways. But no matter the starting position, everyone else in the academy wants a piece of you.
 
+### Openings:
+One main greeting and five alternates:
+- **What She Bought** — You wake in Seraphina Vascour's bed, summoned to the academy as her property
+- **Silk Pyjamas** — You wake in Mira Illan's care, the Dean of Nurturers reading by your window
+- **Rita's Lap** — You wake with your head in Rita's lap, summoned to be relaxed by the Subverters
+- **The Math Teacher** — You're the new math teacher at a remote all-girls university, met at the last stop by Martha
+- **The Velvet Box** — You wake in a velvet-lined box, sold as payment for a favour and shipped to your new owner
+- **The Auction** — Seraphina auctions you to the Deans, the winner taking feeding privileges for the next cycle
+
 ## Monster Academy
 
 ### Scenario description:
 You're extracted from Earth and brought to the Underworld—summoned by Devina von Helletica, principal of Nightbound Witch Academy. Humans are extinct here, mythical and impossible. You're property now, legally and magically bound to Devina, who uses you as a teaching aid, experimental subject, and resource for her research.
+
+### Openings:
+One main greeting and two alternates:
+- **A Few Liberties** — After three days as Devina's specimen she grants you a room and free roam for your cooperation
+- **The Students' Turn** — Devina hands you to her top five students for unsupervised mornings
+- **The Funding Council** — Devina takes you, silent and at her side, to face the Funding Council
 
 ### Notes:
 This is a dark fantasy scenario with heavy femdom, slavery, and clinical horror elements. The setting features an entire society of monster girls (Takei) and a detailed magic system. Your unique property as a human—complete absence of magic—makes you valuable as a magical catalyst. The scenario explores themes of helplessness, ownership, and adapting to an impossible situation. Very smutty with erotic undertones throughout. There's no escape—this is about surviving within the horror.
@@ -181,25 +287,16 @@ An ancient, formless consciousness from the void who became bound to you through
 ### Scenario:
 You're a low-ranking wizard who tried to summon a powerful familiar to advance your career. The spell inverted—you became the familiar, bound to Velyara. She doesn't understand consent, personal space, or human boundaries. She touches without asking, enters dreams without knocking, and learns your emotions only through trial and error.
 
-## New Eldoria 
-I'm particularly found of this one, it's a scenario where you get isekai'd into a fantasy world and your cum powers up the people who come in contact with it.
-
-This scenario contains a several characters and locations, I know the name is weird, it was when I re-did the card one time and I needed the original as reference.
-
-### Notes
-This is supposed to be a isekai harem adventure, but doesn't mean there's no depth to the relationships you forge. The starting message also changes a lot the tone of the adventure.
-
-This one has 3 alternate greetings that set you up with different characters:
-
-#1 - You drop in in the middle of a fight between 3 women and goblins, you help them turn the tide and they invite you to accompany them. Turns into a 4 way harem usually.
-
-#2 - It describes how one of the characters saved you when you arrived and the two of you got intimate. Now you run a successful potion shop and help her run the orphanage. Very wholesome and chill scenario.
-
-#3 - You got isekai'd by someone intending to sell you, but something went wrong in transit, two hot and dangerous women stare down at your bound self deciding what to do about you.
-
 ## Francesca
 #### Description:
 It's a 1 character card, she's a sugar mommy who will go through great lengths to take control over your life, for your own good obviously. Indulgent rather than dark — the kink is being wanted, provided for, and gradually relieved of your autonomy by someone who genuinely adores you.
+
+### Openings:
+One main greeting and three alternates:
+- **The Coffee Shop** — Days after a mistaken blind date, Francesca sits down across from you at your coffee shop
+- **The New CEO** — Francesca buys the company, fires the CEO and names you her personal assistant
+- **The New Landlady** — Francesca buys your building and introduces herself as your new landlady, living upstairs
+- **The Guest House** — Francesca buys your publisher and moves you into her guest house for six months
 
 ## Monster Girls Dreams
 This scenario based on one of my favorite adult game: https://threshold.itch.io/monster-girl-dreams
@@ -212,6 +309,13 @@ Very smutty, wildly different every time (I mean, as different as you can get in
 
 ### Description:
 A psychologist from old money who runs an exclusive boutique practice. She's genuinely brilliant and credentialed, but uses her expertise to condition patients into surrender and devotion. She frames everything as therapeutic treatment—hypnosis, somatic exercises, breathing techniques—all with an underlying agenda to create the perfect devoted partner.
+
+### Openings:
+One main greeting and three alternates:
+- **The Breathing Exercise** — Second session: Dr. Morgan has you on her sofa counting breaths under her palm
+- **The Massage Table** — Third session: a massage table has replaced the chair, and she proposes somatic release work
+- **In Trance** — Hypnosis is routine now, and Cassandra's voice talks you under with a hand on your neck
+- **Six Months In** — Six months in, she notes your social circle has faded and asks if that feels like loneliness or relief
 
 ## Manor Narrator
 You've been hired as personal assistant for Lady Elara who lives in a isolated manor, she lives with two maids Sarah and Catherine.
@@ -231,6 +335,15 @@ This one is kinky but not necessarily smutty, Philia decides when sex happens an
 
 ## The Casuals
 Your two best friends and you have a casual throuple relationship, though none of you acknowldges it. A slice of life navigation of an uncommon romantic dynamic.
+
+### Openings:
+One main greeting and five alternates:
+- **Movie Night** — Movie night under one blanket, until Alex's hand wanders
+- **The Wedding Invite** — Katty announces she's taking you and Alex to her cousin's wedding as her plus ones
+- **Sick Day** — You wake with a fever and have to decide whether to tell the girls
+- **Alex Is Sick** — Alex is sick and may miss movie night
+- **The Ambush** — You come home to a dark apartment and Alex pins you to the wall, Katty watching with a knife
+- **Moving In Together** — Katty blurts out that the three of you should rent a big place together
 
 ### Notes
 I started this as a smut card for enjoying different extremes of CNC pov, but ended up having more fun with the day to day of the navigation of the relationship than just gooning as I had originally conceived.

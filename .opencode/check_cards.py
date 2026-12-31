@@ -12,6 +12,10 @@ Rules:
        wrongly-injected Chub header — or that differs from the entry's current page
        HTML — is replaced by the generated page HTML.
 
+  data.js `changes`        = the card's change log (site + README only, never part
+                            of the Chub page HTML). Checked, not fixed: ISO dates,
+                            newest first, newest date == the card's `date`.
+
 With no file arguments, checks cards changed vs origin/main plus staged files.
 Exit 1 if anything is missing (after fixing, when --fix).
 """
@@ -56,6 +60,17 @@ def site_entries():
     # optional comma that entry would swallow the first entry of the next array.
     for block in re.findall(r"\{\s*id:\s*'([^']+)'(.*?)\n  \},?", text, re.S):
         card_id, body = block
+        # Change log: lift it out of the body before the flat key scan, so its
+        # date:/text: pairs can't shadow the card's own date (dict() keeps the
+        # last duplicate).
+        changes, body = _changes(body)
+        opening_objs, body = _objects(body, "openings")
+        openings = []
+        for obj in opening_objs:
+            o = dict(_js_strings("{" + obj + "}"))
+            if o.get("title"):
+                openings.append({"title": o["title"], "line": o.get("line") or ""})
+        gm = re.search(r"\bgreetings:\s*(\d+)", body)
         # Fields end at the first cast list (characters:/party:) — the inner
         # name:/img:/line: pairs must not shadow the entry's own fields
         # (dict() keeps the last duplicate).
@@ -82,6 +97,9 @@ def site_entries():
             "fields": fields,
             "characters": chars,
             "mcp_pkg": mcp_pkg,
+            "changes": changes,
+            "openings": openings,
+            "greetings": int(gm.group(1)) if gm else None,
         }
     return entries
 
@@ -111,6 +129,75 @@ def _js_unescape(s):
 def _js_strings(text):
     for m in JS_STR_RE.finditer(text):
         yield m.group(1), _js_unescape(m.group(2)[1:-1])
+
+
+def _skip_string(s, i):
+    """s[i] opens a JS string; return the index just past its closing quote."""
+    q = s[i]
+    i += 1
+    while i < len(s):
+        if s[i] == "\\":
+            i += 2
+        elif s[i] == q:
+            return i + 1
+        else:
+            i += 1
+    return i
+
+
+def _block(s, i, open_ch, close_ch):
+    """s[i] is open_ch; return (inner, end) with end just past the matching
+    close_ch. Nesting-aware and blind to brackets inside strings, so an
+    entry's text: [...] bullet list — or an inline `]` — stays inside."""
+    depth = 0
+    start = i + 1
+    while i < len(s):
+        c = s[i]
+        if c in "'\"":
+            i = _skip_string(s, i)
+            continue
+        if c == open_ch:
+            depth += 1
+        elif c == close_ch:
+            depth -= 1
+            if depth == 0:
+                return s[start:i], i + 1
+        i += 1
+    return s[start:], len(s)
+
+
+QUOTED_RE = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"")
+
+
+def _objects(body, key):
+    """Lift `key: [ {...}, ... ]` out of an entry body
+    -> ([source of each {…} item], body without the array)."""
+    m = re.search(rf"\b{key}:\s*\[", body)
+    if not m:
+        return [], body
+    inner, end = _block(body, m.end() - 1, "[", "]")
+    objs, i = [], 0
+    while (o := inner.find("{", i)) >= 0:
+        obj, i = _block(inner, o, "{", "}")
+        objs.append(obj)
+    return objs, body[:m.start()] + body[end:]
+
+
+def _changes(body):
+    """`changes` entries -> ([(date, text)], body). text is a str, or a list of
+    str when written as a bullet-list array."""
+    objs, body = _objects(body, "changes")
+    changes = []
+    for obj in objs:
+        text = None
+        tm = re.search(r"\btext:\s*\[", obj)
+        if tm:
+            arr, aend = _block(obj, tm.end() - 1, "[", "]")
+            text = [_js_unescape(t[1:-1]) for t in QUOTED_RE.findall(arr)]
+            obj = obj[:tm.start()] + obj[aend:]
+        f = dict(_js_strings(obj))
+        changes.append((f.get("date") or "", text if text is not None else (f.get("text") or "")))
+    return changes, body
 
 
 def old_chub_header(card_id):
@@ -185,8 +272,33 @@ def page_html(entry):
     return "\n".join(parts)
 
 
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def change_log_problems(entry):
+    """data.js `changes`: ISO dates, newest first, newest date == the card's
+    date (the card's date is bumped on every update). Report-only."""
+    out = []
+    changes = entry["changes"]
+    dates = [d for d, _ in changes]
+    if any(not DATE_RE.fullmatch(d) for d in dates):
+        out.append("change log dates must be YYYY-MM-DD: " + ", ".join(map(repr, dates)))
+    if dates != sorted(dates, reverse=True):
+        out.append("change log not newest-first: " + ", ".join(dates))
+    for d, text in changes:
+        items = text if isinstance(text, list) else [text]
+        if not items or any(not t.strip() for t in items):
+            out.append(f"change log entry {d!r} with empty text")
+            break
+    card_date = entry["fields"].get("date")
+    if card_date and dates and dates[0] != card_date:
+        out.append(f"date {card_date!r} != newest change {dates[0]!r} (bump the card's date)")
+    return out
+
+
 def check_card(path, entry, fix):
     problems = []
+    fixed = False
     card = json.loads(path.read_text(encoding="utf-8"))
     d = card.get("data", card)
     ext = d.setdefault("extensions", {})
@@ -195,6 +307,7 @@ def check_card(path, entry, fix):
         problems.append(f"creator={d.get('creator')!r}")
         if fix:
             d["creator"] = CREATOR
+            fixed = True
 
     if entry:
         url = f"{PAGES}?id={entry['id']}"
@@ -202,6 +315,7 @@ def check_card(path, entry, fix):
             problems.append(f"source={ext.get('source')!r}")
             if fix:
                 ext["source"] = url
+                fixed = True
         notes = (d.get("creator_notes") or card.get("creatorcomment") or "").strip()
         if entry["detail"]:
             pass  # hand-made detail-page HTML, leave untouched
@@ -220,10 +334,19 @@ def check_card(path, entry, fix):
                 if fix:
                     d["creator_notes"] = html
                     card["creatorcomment"] = html
+                    fixed = True
+        # drift guards: the site entry vs the card actually in the file
+        n = 1 + len(d.get("alternate_greetings") or [])
+        if entry["greetings"] is not None and entry["greetings"] != n:
+            problems.append(f"data.js greetings={entry['greetings']} but the card has {n}")
+        if entry["openings"] and len(entry["openings"]) != n:
+            problems.append(f"openings list has {len(entry['openings'])} entries but the card has {n} greetings")
+        if entry["changes"]:
+            problems += change_log_problems(entry)
     else:
         problems.append("no docs/data.js entry (cannot derive id)")
 
-    if problems and fix:
+    if fixed:
         # preserve each export's style: single-line files stay single-line
         single = "\n" not in path.read_text(encoding="utf-8").strip()
         if single:

@@ -35,6 +35,16 @@ function renderDirectory(el) {
   }
 }
 
+// A card counts as "recently updated" while its newest change-log entry
+// (data.js `changes`, newest first) is younger than this many days.
+const RECENT_DAYS = 60;
+
+function recentlyUpdated(c) {
+  if (!Array.isArray(c.changes) || !c.changes.length) return false;
+  const at = Date.parse(c.changes[0].date);
+  return !Number.isNaN(at) && (Date.now() - at) < RECENT_DAYS * 864e5;
+}
+
 // Card tiles (same markup the old landing grid used).
 function cardTile(c, from) {
   const a = document.createElement('a');
@@ -43,8 +53,12 @@ function cardTile(c, from) {
   const art = c.poster
     ? `<div class="poster"><img src="${c.poster}" alt="${c.name}" loading="lazy"></div>`
     : `<div class="textonly"><div class="initial">${c.name[0]}</div><div class="hint">no art — deal with that</div></div>`;
-  const kickerHtml = c.mcp
-    ? `<div class="kicker-row"><div class="kicker">${c.kicker}</div><span class="badge-mcp">Requires MCP</span></div>`
+  const badges = [
+    c.mcp ? '<span class="badge-mcp">Requires MCP</span>' : '',
+    recentlyUpdated(c) ? '<span class="badge-updated">Recently updated</span>' : ''
+  ].filter(Boolean).join('');
+  const kickerHtml = badges
+    ? `<div class="kicker-row"><div class="kicker">${c.kicker}</div><div class="badge-set">${badges}</div></div>`
     : `<div class="kicker">${c.kicker}</div>`;
   a.innerHTML = `
     ${art}

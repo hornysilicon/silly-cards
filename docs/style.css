@@ -196,17 +196,25 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
 .gcard .body { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .gcard .kicker-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap;
 }
 .gcard .kicker {
   font-family: 'Cinzel', Georgia, serif; font-size: 10px;
   letter-spacing: 3px; text-transform: uppercase; color: var(--accent-soft);
 }
-.badge-mcp {
+.badge-set { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.badge-mcp, .badge-updated {
   display: inline-block; padding: 2px 8px;
   font-family: 'Cinzel', Georgia, serif; font-size: 9.5px;
   letter-spacing: 2px; text-transform: uppercase; white-space: nowrap;
+}
+.badge-mcp {
   color: var(--gold); border: 1px solid rgba(217, 160, 63, 0.55);
   background: rgba(217, 160, 63, 0.08);
+}
+.badge-updated {
+  color: var(--accent-soft); border: 1px solid rgba(226, 146, 111, 0.55);
+  background: rgba(196, 85, 58, 0.10);
 }
 .gcard h2 {
   margin: 0; font-size: 21px; letter-spacing: 2.5px; text-transform: uppercase;
@@ -273,6 +281,51 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--ink); }
 .prose p { margin: 0 0 14px; }
 .prose em { color: var(--ink); }
 .prose strong { color: var(--ink); font-weight: 600; }
+
+/* change log — dated entries, newest first */
+
+.changelog {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 760px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.changelog > li {
+  display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline;
+  background: var(--panel); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); padding: 12px 16px;
+}
+.changelog > li:nth-child(even) { border-left-color: var(--gold); }
+.changelog .cdate {
+  font-family: 'Cinzel', Georgia, serif; font-size: 11px;
+  letter-spacing: 2px; color: var(--muted); white-space: nowrap;
+}
+.changelog .ctext { font-size: 16px; }
+.changelog .ctext p { margin: 0 0 10px; }
+.changelog .ctext p:last-child { margin-bottom: 0; }
+.changelog .ctext ul { margin: 0; padding-left: 18px; }
+.changelog .ctext li { margin: 0 0 6px; }
+.changelog .ctext li:last-child { margin-bottom: 0; }
+.changelog .ctext li::marker { color: var(--accent-soft); }
+
+/* openings — D&D Succs-style list: diamond marker, title, muted line */
+
+.openings-sub {
+  text-align: center; font-style: italic; color: var(--muted); font-size: 15.5px;
+  max-width: 760px; margin: 0 auto 10px;
+}
+.openings { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; }
+.openings li {
+  position: relative; padding: 12px 0 12px 26px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.openings li::before {
+  content: ""; position: absolute; left: 2px; top: 20px;
+  width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg);
+}
+.openings li:nth-child(4n+2)::before { background: var(--gold); }
+.openings li:nth-child(4n+3)::before { background: var(--violet); }
+.openings li:nth-child(4n+4)::before { background: var(--teal); }
+.openings .otitle { color: var(--ink); font-weight: 600; letter-spacing: .5px; }
+.openings .oline { color: var(--muted); }
 
 /* characters */
 
@@ -566,6 +619,7 @@ footer {
 @media (max-width: 640px) {
   .directory { grid-template-columns: 1fr; }
   .gcard .poster, .gcard .textonly { height: 220px; }
+  .changelog > li { grid-template-columns: 1fr; gap: 4px; }
   .cast-row .pic { flex-basis: 110px; width: 110px; min-height: 110px; }
   .party-panel { padding: 14px; }
   .party-panel img { width: 110px; height: 150px; }

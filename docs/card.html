@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div class="container narrow">
@@ -24,6 +24,11 @@
       <ul class="chips" id="d-tags" style="justify-content:center"></ul>
     </header>
 
+    <div id="d-changelog" hidden>
+      <div class="section-title">Change Log</div>
+      <ol class="changelog" id="d-changes"></ol>
+    </div>
+
     <div class="mcp-banner" id="d-mcp-banner" hidden></div>
 
     <figure class="hero-figure" id="d-hero" hidden>
@@ -36,6 +41,12 @@
     <div id="default-detail">
       <div class="section-title" id="blurb-title">The Scenario</div>
       <div class="prose" id="d-blurb"></div>
+
+      <div id="d-openings-block" hidden>
+        <div class="section-title">The Openings</div>
+        <div class="openings-sub" id="d-openings-sub" hidden></div>
+        <ol class="openings" id="d-openings"></ol>
+      </div>
 
       <div id="d-notes-wrap" hidden>
         <div class="section-title">Notes</div>
@@ -88,10 +99,12 @@
     <button class="lb-btn lb-next" id="lb-next" aria-label="Next portrait">&#8250;</button>
   </div>
 
-  <script src="data.js?v=12"></script>
+  <script src="data.js?v=13"></script>
   <script>
     const qs = new URLSearchParams(location.search);
-    const card = CARDS.find(c => c.id === qs.get('id')) || CARDS[0];
+    // ids retired by a rename → current id, so links shared before it keep resolving
+    const ID_ALIASES = { 'new-eldoria': 'silverport' };
+    const card = CARDS.find(c => c.id === (ID_ALIASES[qs.get('id')] || qs.get('id'))) || CARDS[0];
     document.title = `${card.name} — Horny Silicon's ST Cards`;
 
     const backlink = document.getElementById('backlink');
@@ -120,6 +133,25 @@
     document.getElementById('d-tags').innerHTML = card.tags.map(t => `<li>${t}</li>`).join('');
     document.getElementById('d-dl').href = rawURL(card.file);
     document.getElementById('d-src').href = blobURL(card.file);
+
+    if (Array.isArray(card.changes) && card.changes.length) {
+      document.getElementById('d-changelog').hidden = false;
+      // text: a string renders as is; an array of strings renders as a bullet list
+      document.getElementById('d-changes').innerHTML = card.changes.map(ch => {
+        const body = Array.isArray(ch.text)
+          ? `<ul>${ch.text.map(t => `<li>${t}</li>`).join('')}</ul>`
+          : ch.text;
+        return `<li><span class="cdate">${ch.date}</span><div class="ctext">${body}</div></li>`;
+      }).join('');
+    }
+
+    if (Array.isArray(card.openings) && card.openings.length) {
+      document.getElementById('d-openings-block').hidden = false;
+      const sub = document.getElementById('d-openings-sub');
+      if (card.openingsSubtitle) { sub.hidden = false; sub.innerHTML = card.openingsSubtitle; }
+      document.getElementById('d-openings').innerHTML = card.openings.map(o =>
+        `<li><span class="otitle">${o.title}</span><span class="oline"> &mdash; ${o.line}</span></li>`).join('');
+    }
 
     if (card.poster) {
       const hero = document.getElementById('d-hero');
